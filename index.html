@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soraya Alexander Portfolio</title>
-<meta name="description" content="Soraya Alexander: short-form video, feed design, hotel and travel content, and campaign concepts.">
+<meta name="description" content="Soraya Alexander: short-form video editor and content creator for hotels, travel and small brands.">
 <style>
 @font-face{font-family:"Melodrama";src:url(fonts/melodrama-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:"Britney";src:url(fonts/britney-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -15,562 +15,704 @@
 @font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
 
 :root{
-  --night:#1A1512;
-  --cream:#F4EBDD;
-  --card:#F7F1E6;
-  --ink:#1A1512;
-  --muted:#CDBFAE;
-  --yellow:#F2D98B;
-  --rose:#F2B8CB;
-  --sage:#CFE0B8;
-  --sky:#BCD3EE;
-  --red:#D9482F;
-  --display:"Melodrama", Georgia, serif;
-  --script:"Britney", Georgia, serif;
-  --loud:"Tanker", Impact, "Arial Narrow", sans-serif;
+  --paper:#F5F2EC;
+  --white:#FFFDF9;
+  --ink:#141210;
+  --soft:#6B625A;
+  --pink:#EC3F7E;
+  --blush:#F9C9DB;
+  --red:#D7261E;
+  --lilac:#C9A8FF;
+  --orange:#FF6B2C;
+  --peri:#6C70F0;
+  --lime:#D6EA4C;
+  --mint:#E3EFB0;
+  --serif:"Melodrama", Georgia, serif;
+  --fun:"Britney", Georgia, serif;
+  --cond:"Tanker", Impact, "Arial Narrow", sans-serif;
   --body:"Satoshi", "Helvetica Neue", Arial, sans-serif;
   --hand:"Caveat", "Bradley Hand", cursive;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;background:url(tex/paper.jpg) center/cover;opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:50}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.caps{font-family:var(--cond);text-transform:uppercase;letter-spacing:.02em}
+sup{font-family:var(--body);font-size:.42em;font-weight:500;vertical-align:.9em;margin-left:2px;letter-spacing:0}
 
-/* top bar */
-header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;position:relative;z-index:5}
-.logo{font-family:var(--script);font-weight:700;font-size:28px;text-decoration:none;color:var(--cream)}
-.logo span{color:var(--yellow)}
-.nav{display:flex;gap:18px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.nav a{text-decoration:none;position:relative}
-.nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-.nav a:not(.cta):hover::after{transform:scaleX(1)}
-@media (max-width:700px){.nav a:not(.cta){display:none}}
-.cta{background:var(--cream);color:var(--ink);padding:8px 14px;border-radius:999px}
+/* ---------- doodles (hand-drawn SVG that draw themselves) ---------- */
+.doodle{position:absolute;pointer-events:none;overflow:visible}
+.doodle path,.doodle circle,.doodle rect{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.js .doodle path,.js .doodle circle,.js .doodle rect{stroke-dasharray:1;stroke-dashoffset:1}
+.js .drawn .doodle path,.js .drawn .doodle circle,.js .drawn .doodle rect,.js .doodle.drawn path{animation:draw 1.6s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.twinkle{animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(14deg)}}
 
-/* hero: dark photo, floating collage, giant type */
-.hero{position:relative;min-height:92vh;display:grid;align-items:center;padding:40px 0 70px;overflow:hidden}
-.hero-bg{position:absolute;inset:-4%;background:url(photo/omni_top.jpg) center/cover;filter:saturate(.7) brightness(.45);transform:scale(1.05);animation:drift 22s ease-in-out infinite alternate}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,21,18,.2),rgba(26,21,18,.95))}
-@keyframes drift{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,2%,0)}}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,72,47,.6)}50%{box-shadow:0 0 0 7px rgba(217,72,47,0)}}
-.hero h1{font-family:var(--loud);font-weight:400;font-size:clamp(88px,20vw,220px);line-height:.82;margin:18px 0 0;letter-spacing:.01em;color:var(--cream)}
-.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+/* ---------- half-tone / duotone photos ---------- */
+.ht{position:relative;overflow:hidden;background:var(--tone,var(--pink));cursor:pointer}
+.ht img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(1.3);mix-blend-mode:luminosity;transition:filter .6s,opacity .6s}
+.ht::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(20,18,16,.22) 1px,transparent 1.6px);background-size:5px 5px;mix-blend-mode:multiply;pointer-events:none;transition:opacity .6s}
+.ht:hover img,.ht.on img{filter:none;mix-blend-mode:normal}
+.ht:hover::after,.ht.on::after{opacity:0}
+.t-pink{--tone:#F25C93} .t-lime{--tone:#C6DD2E} .t-peri{--tone:#7478F2} .t-orange{--tone:#FF7A3D} .t-lilac{--tone:#B88CFF}
+
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0 8px;font-size:13px}
+.top nav{display:flex;gap:20px}
+.top nav a{text-decoration:none;color:var(--soft);position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;position:relative;padding:4px 6px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,63,126,.55)}50%{box-shadow:0 0 0 7px rgba(236,63,126,0)}}
+.live .doodle{left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);color:var(--pink)}
+@media (max-width:640px){.top nav{display:none}}
+
+/* ---------- cover (editorial name page) ---------- */
+.cover{padding:6px 0 40px;position:relative}
+.mega{font-family:var(--cond);font-weight:400;color:var(--pink);font-size:clamp(64px,15.2vw,210px);line-height:.84;margin:6px 0 0;letter-spacing:.005em;white-space:nowrap}
+.mega .w{display:inline-block}
+@media (min-width:900px){.mega{font-size:clamp(64px,11.4vw,166px)}.mega br{display:none}.mega .w+br+.w{margin-left:.18em}}
+.mega .ch{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.js .mega .ch{opacity:0;transform:translateY(.5em) rotate(6deg);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.hero h1 .script{font-family:var(--script);font-weight:700;color:var(--yellow);font-size:.5em;display:block;margin:-.1em 0 0 .3em;transform:rotate(-4deg);text-transform:none;letter-spacing:0}
-.hero .name{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,42px);margin:20px 0 4px}
-.hero .role{margin:0;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
-.chips li{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;color:var(--ink)}
-.chips li:nth-child(3n+1){background:var(--rose)}
-.chips li:nth-child(3n+2){background:var(--yellow)}
-.chips li:nth-child(3n){background:var(--sage)}
+.mega .ch:hover{transform:translateY(-.08em) rotate(-4deg)!important;color:var(--red)}
+.cover-body{display:grid;grid-template-columns:1fr 2.1fr .9fr;gap:26px;margin-top:22px;align-items:start}
+@media (max-width:900px){.cover-body{grid-template-columns:1fr}}
+.intro{font-family:var(--cond);text-transform:uppercase;color:var(--red);font-size:18px;line-height:1.12;letter-spacing:.02em;margin:0}
+.intro b{color:var(--ink);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;background:var(--white)}
+.scatter{position:relative;height:clamp(380px,44vw,540px)}
+.scatter .ht{position:absolute;box-shadow:0 10px 24px rgba(20,18,16,.12);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.scatter .ht:hover{transform:scale(1.06) rotate(-2deg);z-index:5}
+.scatter .s1{left:0;top:4%;width:22%;aspect-ratio:3/4}
+.scatter .s2{left:17%;top:40%;width:20%;aspect-ratio:4/5}
+.scatter .s3{left:36%;top:0;width:24%;aspect-ratio:3/4}
+.scatter .s4{left:40%;top:52%;width:19%;aspect-ratio:1/1}
+.scatter .s5{left:60%;top:20%;width:21%;aspect-ratio:3/4}
+.scatter .s6{left:80%;top:2%;width:20%;aspect-ratio:4/5}
+.scatter .s7{left:78%;top:56%;width:22%;aspect-ratio:3/4}
+.scatter .script{position:absolute;left:4%;bottom:-2%;font-family:var(--hand);font-weight:700;color:var(--ink);font-size:clamp(44px,6.4vw,84px);line-height:.9;transform:rotate(-6deg);z-index:6;pointer-events:none}
+.scatter .script span{color:var(--pink)}
+.scatter .d-star{color:var(--pink);width:42px;height:42px}
+.scatter .d1{left:31%;top:30%}
+.scatter .d2{left:75%;top:42%;color:var(--peri)}
+.scatter .d3{left:58%;top:84%;width:110px;height:34px;color:var(--ink)}
+.notes{font-family:var(--hand);font-weight:700;color:var(--pink);font-size:23px;line-height:1.12;margin:0}
+.notes p{margin:0 0 12px;transform:rotate(-1.5deg)}
+.notes p:nth-child(2){transform:rotate(1.5deg);color:var(--red)}
+.notes p:nth-child(3){color:var(--ink)}
 
-/* floating collage cards */
-.float{position:relative;height:clamp(420px,62vw,580px)}
-.card-photo{position:absolute;margin:0;background:var(--card);padding:10px 10px 34px;box-shadow:0 22px 40px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.card-photo img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.card-photo .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--ink)}
-.float .card-photo:nth-child(1){left:0;top:6%;width:46%;transform:rotate(-7deg);animation:bob 6s ease-in-out infinite}
-.float .card-photo:nth-child(2){right:4%;top:0;width:44%;transform:rotate(6deg);animation:bob 7s ease-in-out infinite reverse}
-.float .card-photo:nth-child(3){left:26%;bottom:0;width:44%;transform:rotate(2deg);animation:bob 8s ease-in-out infinite}
-.float .card-photo:hover{transform:rotate(0) scale(1.04);z-index:3}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
-.sticker{position:absolute;right:2%;bottom:6%;width:112px;height:112px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--loud);font-size:17px;line-height:1.05;transform:rotate(-12deg);animation:spin 18s linear infinite;z-index:4}
-@keyframes spin{to{transform:rotate(348deg)}}
-
-/* marquee */
-.marquee{overflow:hidden;background:var(--yellow);color:var(--ink);transform:rotate(-1.5deg);margin:10px -10px 0;position:relative;z-index:3}
-.marquee div{display:flex;width:max-content;animation:slide 26s linear infinite}
-.marquee span{font-family:var(--loud);font-size:28px;letter-spacing:.04em;padding:10px 0;white-space:nowrap}
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;background:var(--ink);color:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee span{font-family:var(--cond);font-size:26px;letter-spacing:.03em;padding:8px 0;white-space:nowrap}
+.marquee em{font-style:normal;color:var(--lime)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* sections */
-.page{padding:90px 0 10px;position:relative}
-.num{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin:0}
-h2{font-family:var(--loud);font-weight:400;font-size:clamp(64px,14vw,168px);line-height:.85;margin:8px 0 14px;letter-spacing:.005em;text-transform:lowercase;position:relative;z-index:2}
-h2 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--yellow);text-transform:none;display:inline-block;transform:rotate(-5deg) translateY(-.08em);margin-left:.06em}
-.lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:44ch;margin:0 0 28px}
-.hand{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--yellow)}
+/* ---------- section basics ---------- */
+.sec{padding:84px 0 20px;position:relative}
+.label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.h-ed{font-family:var(--serif);font-weight:600;font-size:clamp(48px,9vw,120px);line-height:.92;margin:0 0 16px;letter-spacing:-.01em;position:relative}
+.h-ed .scr{font-family:var(--hand);font-weight:700;color:var(--pink);font-size:1.08em;display:inline-block;transform:rotate(-4deg)}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--soft);max-width:46ch;margin:0 0 26px}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* ---------- WORK / Archive (binder page) ---------- */
+.binder{position:relative;background:var(--white);border-radius:6px;padding:46px 26px 30px;box-shadow:0 22px 50px rgba(20,18,16,.12)}
+.rings{position:absolute;top:-16px;left:6%;right:6%;display:flex;justify-content:space-between;pointer-events:none}
+.rings i{width:16px;height:40px;border:4px solid #B9B4AC;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.6),transparent)}
+.binder::before{display:none;content:"";position:absolute;top:14px;left:6%;right:6%;height:12px;background:radial-gradient(circle,var(--paper) 5px,transparent 6px) 0 0/calc(100%/7.6) 12px repeat-x;opacity:.9}
+.arch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.arch-title{font-family:var(--serif);font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.9;margin:0}
+.arch-title .scr{font-family:var(--hand);font-weight:700;color:var(--red);font-size:1.05em;margin-left:-.06em}
+.see{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.filters{display:flex;flex-wrap:wrap;gap:6px 4px;margin:12px 0 22px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.filters a{text-decoration:none;color:var(--soft);padding:2px 4px}
+.filters a:hover{color:var(--pink)}
+.filters span{color:#C9C1B6}
+.arch-grid{display:grid;grid-template-columns:.9fr 2fr;gap:30px}
+@media (max-width:820px){.arch-grid{grid-template-columns:1fr}}
+.index{list-style:none;margin:0;padding:0}
+.index li{border-bottom:1px solid #E2DBD1}
+.index a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:22px;transition:padding .3s,color .3s}
+.index a:hover{padding-left:10px;color:var(--pink)}
+.index a small{font-family:var(--body);font-size:11px;color:var(--soft);font-weight:500}
+.selected h3{font-family:var(--cond);font-weight:400;font-size:clamp(40px,6vw,74px);line-height:.88;margin:0 0 14px;text-transform:uppercase}
+.sel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sel-grid figure{margin:0}
+.sel-grid .ht{aspect-ratio:3/4}
+.sel-grid figure:nth-child(2){margin-top:34px}
+.sel-grid figure:nth-child(5){margin-top:-34px}
+.sel-grid figcaption{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;line-height:1.3}
+.sel-grid figcaption b{color:var(--red);font-weight:700}
+.peek{position:fixed;width:220px;aspect-ratio:3/4;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(-4deg);transition:opacity .25s,transform .25s;box-shadow:0 18px 40px rgba(20,18,16,.25)}
+.peek.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.peek img{width:100%;height:100%;object-fit:cover}
 
-/* about */
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
-@media (max-width:860px){.about{grid-template-columns:1fr}}
-.about p{margin:0 0 14px;max-width:56ch;color:var(--cream)}
-.facts{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 22px 40px rgba(0,0,0,.4);transform:rotate(1.5deg)}
-.facts h3{font-family:var(--loud);font-weight:400;font-size:36px;margin:0 0 6px}
-.facts ul{margin:0;padding:0;list-style:none}
-.facts li{padding:9px 0;border-top:1px dashed #C9B9A3}
-.facts li:first-child{border-top:0}
-
-/* experience */
-.jobs{display:grid;gap:16px}
-.job{display:grid;grid-template-columns:170px 1fr;gap:18px;background:var(--card);color:var(--ink);border-radius:20px;padding:22px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.job:nth-child(odd){transform:rotate(-.6deg)}
-.job:nth-child(even){transform:rotate(.6deg) translateX(40px)}
-.job:hover{transform:rotate(0) translateX(0) scale(1.01);box-shadow:0 18px 36px rgba(0,0,0,.4)}
-@media (max-width:640px){.job{grid-template-columns:1fr;gap:4px}.job:nth-child(even){transform:none}}
-.job .when{font-family:var(--loud);font-size:30px;color:var(--red);line-height:1}
-.job h3{font-size:clamp(22px,3vw,28px);margin:0;line-height:1.1}
-.job .where{margin:2px 0 8px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5E534A}
-.job p{margin:0;max-width:62ch}
-
-/* tools */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.tool{border-radius:20px;padding:20px;color:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.tool:hover{transform:translateY(-8px) rotate(-1.5deg)}
-.tool:nth-child(3n+1){background:var(--yellow)}
-.tool:nth-child(3n+2){background:var(--rose)}
-.tool:nth-child(3n){background:var(--sky)}
-.tool h3{font-family:var(--loud);font-weight:400;font-size:30px;margin:0 0 4px;line-height:1}
-.tool p{margin:0;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1.15}
-
-/* reels */
-.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;justify-items:center}
-.reel{background:var(--card);color:var(--ink);padding:12px 12px 14px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.4);width:100%;max-width:320px;margin:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.reel:nth-child(3n+1){transform:rotate(-2deg)}
-.reel:nth-child(3n+2){transform:rotate(1.5deg) translateY(18px)}
-.reel:nth-child(3n){transform:rotate(-1deg)}
+/* ---------- reels (periwinkle + lime block) ---------- */
+.block{position:relative;margin:90px 0 0;padding:70px 0 80px}
+.b-peri{background:var(--peri);color:var(--white)}
+.b-peri .h-big{color:var(--lime)}
+.h-big{font-family:var(--cond);font-weight:400;font-size:clamp(66px,13vw,170px);line-height:.84;margin:0 0 10px;text-transform:uppercase}
+.h-big .soft{color:var(--white)}
+.reel-list{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:30px}
+@media (max-width:980px){.reel-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.reel-list{grid-template-columns:1fr 1fr;gap:14px}}
+.reel{margin:0;background:var(--white);color:var(--ink);padding:8px 8px 12px;border-radius:4px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.reel:nth-child(odd){transform:rotate(-1.4deg)}
+.reel:nth-child(even){transform:rotate(1.2deg) translateY(16px)}
 .reel:hover{transform:rotate(0) translateY(-6px)}
-.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px}
-.reel h3{font-family:var(--hand);font-weight:700;font-size:30px;text-align:center;margin:10px 0 0;line-height:1}
-.reel p{margin:4px 0 0;text-align:center;font-size:14px;color:#5E534A}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.reel h3{font-family:var(--hand);font-weight:700;font-size:24px;line-height:1;margin:8px 0 2px}
+.reel p{margin:0;font-size:12px;color:var(--soft);line-height:1.35}
+.reel .yr{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--peri)}
+.b-peri .worlds{display:grid;gap:4px;margin:18px 0 0;padding:0;list-style:none;max-width:520px}
+.b-peri .worlds li{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.35);padding:5px 0;font-size:14px}
+.b-peri .worlds li span:first-child{color:var(--lime);font-weight:700}
 
-/* swipe tracks */
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 22px;scrollbar-width:thin;scrollbar-color:var(--yellow) transparent}
-.track img{flex:0 0 auto;width:min(74vw,340px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:16px;box-shadow:0 16px 30px rgba(0,0,0,.45);transition:transform .4s}
+/* ---------- concept: CALA (orange + lilac split) ---------- */
+.split{display:grid;grid-template-columns:1.15fr 1fr;border-radius:6px;overflow:hidden;box-shadow:0 22px 50px rgba(20,18,16,.14)}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.split .left{background:var(--lilac);padding:22px;display:grid;gap:12px;grid-template-columns:1fr 1fr;align-content:center}
+.split .left .ht{aspect-ratio:4/5}
+.split .right{background:var(--orange);padding:24px 24px 28px;color:var(--ink)}
+.split .right h3{font-family:var(--cond);font-weight:400;font-size:clamp(54px,8vw,96px);line-height:.86;margin:0 0 6px;text-transform:uppercase}
+.split .right .kicker{font-family:monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:12px 0 6px}
+.split .right ol{margin:0;padding:0;list-style:none;font-family:monospace;font-size:13px}
+.split .right li{border-top:1px solid rgba(20,18,16,.35);padding:7px 0}
+.btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--white);font-family:monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:11px 16px;text-decoration:none;transition:transform .3s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.track img{flex:0 0 auto;width:min(72vw,320px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;box-shadow:0 10px 24px rgba(20,18,16,.14);transition:transform .35s}
 .track img:hover{transform:translateY(-6px) rotate(-1deg)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.tags li{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--cream);border-radius:999px;padding:6px 12px}
-.caption{font-size:14px;color:var(--muted);margin:10px 0 0}
-.concept-title{margin-top:90px}
+.note{font-size:13px;color:var(--soft);margin:2px 0 0}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px;padding:0;list-style:none}
+.tagrow li{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px}
 
-/* feed */
-.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+/* ---------- feed design ---------- */
+.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media (max-width:820px){.feed{grid-template-columns:repeat(2,1fr)}}
-.feed img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;filter:grayscale(.35) contrast(1.08);transition:filter .4s,transform .4s}
-.feed img:nth-child(odd){transform:rotate(-1.5deg)}
-.feed img:nth-child(even){transform:rotate(1.5deg) translateY(16px)}
-.feed img:hover{filter:none;transform:rotate(0) scale(1.04)}
+.feed .ht{aspect-ratio:4/5}
+.feed .ht:nth-child(even){transform:translateY(22px)}
 
-/* drafts */
-.draft{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;margin:0 0 26px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.draft h3{font-family:var(--loud);font-weight:400;font-size:clamp(28px,3.4vw,38px);margin:0;line-height:1}
-.draft .meta{margin:4px 0 12px;color:#5E534A;font-size:14px}
+/* ---------- drafts (grid-paper collage) ---------- */
+.gridpaper{background-color:#FBF8F3;background-image:linear-gradient(rgba(108,112,240,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(108,112,240,.13) 1px,transparent 1px);background-size:22px 22px;border-radius:6px;padding:46px 22px 30px;position:relative;box-shadow:0 22px 50px rgba(20,18,16,.1)}
+.projects-title{font-family:var(--hand);font-weight:700;font-size:clamp(64px,11vw,140px);line-height:.8;margin:0;color:var(--ink);letter-spacing:.01em}
+.projects-title span{color:var(--pink)}
+.gridpaper .sub{font-family:var(--hand);font-weight:700;font-size:22px;color:var(--soft);margin:4px 0 26px;max-width:38ch}
+.draft{position:relative;background:var(--white);padding:22px 16px 10px;margin:0 0 34px;box-shadow:0 10px 26px rgba(20,18,16,.12)}
+.draft:nth-of-type(odd){transform:rotate(-.6deg)}
+.draft:nth-of-type(even){transform:rotate(.6deg)}
+.clip{position:absolute;top:-20px;left:50%;width:54px;height:26px;margin-left:-27px;background:linear-gradient(180deg,#E9E9E9,#9C9C9C);border-radius:4px 4px 2px 2px;box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:3}
+.clip::before{content:"";position:absolute;left:9px;right:9px;top:-15px;height:18px;border:3px solid #A7A7A7;border-bottom:0;border-radius:14px 14px 0 0}
+.draft h3{font-family:var(--hand);font-weight:700;font-size:32px;line-height:1;margin:0}
+.draft .meta{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:4px 0 0}
+.draft .track{padding-top:12px}
+.draft .track img{width:min(62vw,250px)}
 
-/* diary */
-.diary{columns:3 240px;column-gap:18px}
-.diary figure{margin:0 0 18px;break-inside:avoid;background:var(--card);color:var(--ink);padding:8px 8px 12px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.diary figure:nth-child(3n){transform:rotate(1.4deg)}
-.diary figure:nth-child(3n+1){transform:rotate(-1.1deg)}
-.diary figure:hover{transform:rotate(0) scale(1.02)}
-.diary img{width:100%;border-radius:8px}
-.diary figcaption{font-family:var(--hand);font-weight:700;font-size:22px;text-align:center;margin-top:4px}
+/* ---------- photo diary (polaroids) ---------- */
+.diary{columns:4 220px;column-gap:20px}
+@media (max-width:600px){.diary{columns:2;column-gap:14px}.pol figcaption{font-size:18px}.pol{padding:6px 6px 9px}}
+@media (max-width:600px){.gridpaper .heart{display:none}}
+.pol{position:relative;break-inside:avoid;margin:0 0 30px;background:var(--white);padding:9px 9px 12px;box-shadow:0 10px 24px rgba(20,18,16,.13);transform-origin:50% -10px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.pol:nth-child(4n+1){transform:rotate(-2deg)}
+.pol:nth-child(4n+2){transform:rotate(1.6deg)}
+.pol:nth-child(4n+3){transform:rotate(-.8deg)}
+.pol:nth-child(4n){transform:rotate(2.2deg)}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol img{width:100%}
+.pol figcaption{font-family:var(--hand);font-weight:700;font-size:22px;text-align:center;margin-top:5px;line-height:1}
+.tape{position:absolute;top:-11px;left:50%;width:78px;height:22px;margin-left:-39px;background:rgba(249,201,219,.85);transform:rotate(-3deg)}
+.pol:nth-child(3n) .tape{background:rgba(214,234,76,.75);transform:rotate(4deg)}
+.pol:nth-child(3n+1) .tape{background:rgba(174,177,255,.8)}
+.pol .clip{top:-18px}
 
-/* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.step{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;transition:transform .4s}
-.step:nth-child(odd){transform:rotate(-1deg)}
-.step:nth-child(even){transform:rotate(1deg) translateY(14px)}
-.step:hover{transform:rotate(0) translateY(-6px)}
-.step .n{font-family:var(--loud);font-size:52px;color:var(--red);line-height:1}
-.step h3{font-family:var(--loud);font-weight:400;font-size:30px;margin:6px 0 4px;line-height:1}
-.step p{margin:0 0 8px;color:#5E534A}
-.step .hand{color:var(--red)}
+/* ---------- about / experience ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+.about p{max-width:54ch;margin:0 0 14px}
+.facts{background:var(--white);padding:22px;border-radius:4px;box-shadow:0 18px 40px rgba(20,18,16,.1);position:relative}
+.facts h3{font-family:var(--cond);font-weight:400;font-size:40px;text-transform:uppercase;margin:0 0 6px;color:var(--red)}
+.facts ul{margin:0;padding:0;list-style:none}
+.facts li{padding:8px 0;border-top:1px dashed #D8CFC3;font-size:15px}
+.facts li:first-child{border-top:0}
+.xp{list-style:none;margin:26px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.xp li{display:grid;grid-template-columns:1.1fr 1.4fr;gap:20px;padding:16px 0;border-bottom:1px solid #DCD4C9}
+@media (max-width:640px){.xp li{grid-template-columns:1fr;gap:4px}}
+.xp h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1;margin:0}
+.xp .where{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin:6px 0 0}
+.xp p{margin:0;color:var(--soft)}
+.bag{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.bag li{background:var(--white);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;transition:transform .3s,background .3s}
+.bag li:hover{transform:rotate(-4deg) scale(1.06);background:var(--lime)}
+.bag li span{font-family:var(--hand);font-size:18px;color:var(--pink);margin-left:6px}
 
-/* create */
-.create{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0 0 26px;list-style:none}
-.create li{border-radius:999px;padding:10px 18px;font-weight:700;background:var(--card);color:var(--ink);transition:transform .3s}
-.create li:hover{transform:rotate(-3deg) scale(1.06);background:var(--yellow)}
-.pkg{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .3s}
-.pkg:hover{transform:translateY(-4px) rotate(-1deg)}
+/* ---------- services / process (hand-drawn, mint) ---------- */
+.b-mint{background:var(--mint)}
+.proc-intro{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,34px);line-height:1.12;max-width:30ch;margin:0 0 30px}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+@media (max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.proc{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid rgba(20,18,16,.25)}}
+.step{padding:16px 16px 22px;border-right:1px solid rgba(20,18,16,.25)}
+.step:last-child{border-right:0}
+.step .ill{position:relative;height:130px;color:var(--ink)}
+.step .ill .doodle{left:0;top:0;width:150px;height:130px}
+.step h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:8px 0 4px;line-height:1}
+.step p{margin:0 0 10px;font-size:14px;color:#3C3832}
+.step ul{list-style:none;margin:0;padding:0;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.step ul li{border-top:1px solid rgba(20,18,16,.35);padding:5px 0}
+.make{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 18px;padding:0;list-style:none}
+.make li{background:var(--ink);color:var(--mint);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.pkg{display:inline-block;background:var(--pink);color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.pkg:hover{transform:translateY(-4px) rotate(-1.5deg)}
 
-/* contact */
-.contact-card{position:relative;background:var(--yellow);color:var(--ink);border-radius:34px;padding:50px 26px 40px;text-align:center;margin:100px 0 40px;overflow:hidden;transform:rotate(-.8deg)}
-.contact-card h2{color:var(--ink)}
-.contact-card h2 em{color:var(--red)}
-.contact-card p.sub{margin:0 0 22px;color:#5E534A;font-size:18px}
-.links{display:grid;gap:4px;max-width:480px;margin:0 auto;text-align:left}
-.links div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1.5px dashed #1A1512;padding:9px 2px}
-.links b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.links a{text-decoration:none;word-break:break-all;font-weight:700}
-#copy{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+/* ---------- contact (pink, whimsical) ---------- */
+.b-pink{background:var(--pink);color:var(--white);margin-top:0;overflow:hidden}
+.b-pink .h-big{color:var(--white)}
+.b-pink .h-big .scr{font-family:var(--hand);font-weight:700;text-transform:none;color:var(--lime);display:inline-block;transform:rotate(-5deg);font-size:.9em}
+.links{display:grid;max-width:560px;margin:24px 0 0}
+.links div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1.5px dashed rgba(255,255,255,.6);padding:10px 2px}
+.links b{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.links a{text-decoration:none;font-weight:700;word-break:break-all}
+#copy{background:var(--white);color:var(--pink);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-left:8px}
+.b-pink .doodle{color:var(--white)}
+.b-pink .dc1{right:6%;top:40px;width:70px;height:70px}
+.b-pink .dc2{right:20%;top:150px;width:46px;height:46px;color:var(--lime)}
+.b-pink .dc3{right:4%;bottom:40px;width:180px;height:70px}
+footer{background:var(--pink);color:var(--white);text-align:center;font-size:12px;padding:0 0 28px;letter-spacing:.08em;text-transform:uppercase}
 
-/* motion preferences */
+/* ---------- sparkle cursor trail (desktop only) ---------- */
+.spark{position:fixed;pointer-events:none;z-index:70;width:14px;height:14px;color:var(--pink);animation:sparkfade .9s ease-out forwards}
+@keyframes sparkfade{to{opacity:0;transform:translateY(16px) scale(.3) rotate(90deg)}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .hero h1 .ch{opacity:1;transform:none}
+  .js .rv,.js .mega .ch{opacity:1!important;transform:none!important}
+  .js .doodle path,.js .doodle circle,.js .doodle rect{stroke-dashoffset:0!important}
 }
 </style>
+<script>document.documentElement.className+=' js'</script>
 </head>
 <body>
+
 <div class="wrap">
+  <header class="top">
+    <nav aria-label="Sections">
+      <a href="#archive">my works</a>
+      <a href="#reels">reels</a>
+      <a href="#services">services</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <a class="live to-draw" href="#contact"><i aria-hidden="true"></i>booking now
+      <svg class="doodle" viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M12 26 C10 8 140 2 152 20 C162 38 40 46 14 34 C2 28 30 10 70 8"/></svg>
+    </a>
+  </header>
 
-<header class="top">
-  <a class="logo" href="#top">soraya<span>.</span></a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#work">Reels</a>
-    <a href="#diary">Photos</a>
-    <a href="#feed">Design</a>
-    <a href="#concepts">Concepts</a>
-    <a href="#process">Process</a>
-    <a class="cta" href="#contact">Contact</a>
-  </nav>
-</header>
+  <!-- cover -->
+  <section class="cover" id="top" aria-label="Intro">
+    <h1 class="mega" aria-label="Soraya Alexander"><span class="w" aria-hidden="true"><span class="ch">S</span><span class="ch">O</span><span class="ch">R</span><span class="ch">A</span><span class="ch">Y</span><span class="ch">A</span></span><br><span class="w" aria-hidden="true"><span class="ch">A</span><span class="ch">L</span><span class="ch">E</span><span class="ch">X</span><span class="ch">A</span><span class="ch">N</span><span class="ch">D</span><span class="ch">E</span><span class="ch">R</span></span></h1>
 
+    <div class="cover-body">
+      <div>
+        <p class="intro">Short-form editor &amp; content creator · <b>16K+ TikTok audience</b> · reels, feed design &amp; photo content for hotels, travel and small brands. I shoot on a digicam and edit everything from my phone.</p>
+        <ul class="chips">
+          <li>Freelance</li><li>Remote</li><li>NC &amp; FL</li><li>Passport ready</li>
+        </ul>
+      </div>
+
+      <div class="scatter to-draw" aria-hidden="true">
+        <div class="ht t-pink s1"><img src="photo/omni_top.jpg" alt=""></div>
+        <div class="ht t-lime s2"><img src="photo/robes.jpg" alt=""></div>
+        <div class="ht t-peri s3"><img src="photo/fountain.jpg" alt=""></div>
+        <div class="ht t-orange s4"><img src="photo/onyx.jpg" alt=""></div>
+        <div class="ht t-lilac s5"><img src="photo/balconies.jpg" alt=""></div>
+        <div class="ht t-pink s6"><img src="photo/sav_bluewall.jpg" alt=""></div>
+        <div class="ht t-lime s7"><img src="photo/skyliner.jpg" alt=""></div>
+        <svg class="doodle d-star d1 twinkle" viewBox="0 0 40 40"><path pathLength="1" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="doodle d-star d2 twinkle" viewBox="0 0 40 40"><path pathLength="1" d="M20 3 L24.5 15.5 L37 16.5 L27 24.5 L30.5 37 L20 29.5 L9.5 37 L13 24.5 L3 16.5 L15.5 15.5 Z"/></svg>
+        <svg class="doodle d3" viewBox="0 0 120 36"><path pathLength="1" d="M4 22 C16 2 30 2 26 18 C22 34 8 28 20 16 C34 2 48 4 46 20 C44 34 34 26 44 14 C58 0 72 6 70 20 C68 32 60 26 70 14 C84 0 100 6 116 18"/></svg>
+        <p class="script">portfolio <span>'27</span></p>
+      </div>
+
+      <div class="notes">
+        <p>warm, glam, real. that's the whole vibe ✶</p>
+        <p>tap a photo to see it in color</p>
+        <p>scroll for reels, concepts &amp; my photo diary ↓</p>
+      </div>
+    </div>
+  </section>
 </div>
 
-<section class="hero" id="top" aria-label="Intro">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <a class="pill" href="#contact"><i aria-hidden="true"></i>freelance short-form editor · booking now</a>
-      <h1 aria-label="Portfolio 2027"><span class="ch" style="animation-delay:.05s">p</span><span class="ch" style="animation-delay:.12s">o</span><span class="ch" style="animation-delay:.19s">r</span><span class="ch" style="animation-delay:.26s">t</span><span class="ch" style="animation-delay:.33s">f</span><span class="ch" style="animation-delay:.4s">o</span><span class="ch" style="animation-delay:.47s">l</span><span class="ch" style="animation-delay:.54s">i</span><span class="ch" style="animation-delay:.61s">o</span><span class="script ch" style="animation-delay:.8s">2027</span></h1>
-      <p class="name">Soraya Alexander</p>
-      <p class="role">Content creator · Creative strategist · Founder of Booked Feed Studio</p>
-      <ul class="chips">
-        <li>16K+ TikTok audience</li>
-        <li>Hotels &amp; travel</li>
-        <li>Shot on a digicam</li>
-        <li>Remote, NC &amp; FL</li>
-      </ul>
-    </div>
-    <div class="float" aria-hidden="true">
-      <figure class="card-photo"><img src="photo/omni_top.jpg" alt=""></figure>
-      <figure class="card-photo"><img src="photo/fountain.jpg" alt=""></figure>
-      <figure class="card-photo"><img src="photo/balconies.jpg" alt=""><span class="cap">my travel diary</span></figure>
-      <div class="sticker">shot on a digicam</div>
-    </div>
-  </div>
-</section>
-
 <div class="marquee" aria-hidden="true"><div>
-  <span>REELS · FEED DESIGN · PHOTO CONTENT · HOTEL &amp; TRAVEL · UGC · CAMPAIGN CONCEPTS · &nbsp;</span>
-  <span>REELS · FEED DESIGN · PHOTO CONTENT · HOTEL &amp; TRAVEL · UGC · CAMPAIGN CONCEPTS · &nbsp;</span>
+  <span>REELS <em>✶</em> FEED DESIGN <em>✶</em> PHOTO CONTENT <em>✶</em> HOTEL &amp; TRAVEL <em>✶</em> UGC <em>✶</em> CAMPAIGN CONCEPTS <em>✶</em> SHOT ON A DIGICAM <em>✶</em>&nbsp;</span>
+  <span>REELS <em>✶</em> FEED DESIGN <em>✶</em> PHOTO CONTENT <em>✶</em> HOTEL &amp; TRAVEL <em>✶</em> UGC <em>✶</em> CAMPAIGN CONCEPTS <em>✶</em> SHOT ON A DIGICAM <em>✶</em>&nbsp;</span>
 </div></div>
 
 <div class="wrap">
-
-<section class="page about" id="about">
-  <div class="rv">
-    <p class="num">[01]</p>
-    <h2>hi, i'm <em>soraya</em></h2>
-    <p>I make warm, glam, real content for small businesses, hotels and brands: short-form video, feed design, photos and campaign ideas that make people want to book.</p>
-    <p>My look is luxury hotels and marble shot like a travel diary, not an ad. Flash at night, soft light in the day, and the little details people remember.</p>
-    <p class="hand">in three words: warm, glam, real.</p>
-  </div>
-  <div class="facts rv">
-    <h3>quick facts</h3>
-    <ul>
-      <li>Founder of Booked Feed Studio, a creative studio for small businesses</li>
-      <li>Built a TikTok audience of 16,000+</li>
-      <li>4 years running social media for a local business</li>
-      <li>Shoots on iPhone and a Canon PowerShot digicam</li>
-      <li>Valid U.S. passport, ready to travel</li>
-    </ul>
-  </div>
-</section>
-
-<section class="page" id="experience">
-  <p class="num">[02]</p>
-  <h2 class="rv">experience <em>log</em></h2>
-  <p class="lede rv">From running a local business's socials to building my own creative studio.</p>
-  <div class="jobs">
-    <article class="job rv">
-      <div class="when">2026 – NOW</div>
-      <div>
-        <h3>Founder &amp; creative lead</h3>
-        <p class="where">Booked Feed Studio</p>
-        <p>Short-form video, feed design, photo content, UGC and creative direction for small businesses, hotels and brands, all done remotely.</p>
+  <!-- WORK / Archive -->
+  <section class="sec" id="archive">
+    <div class="binder rv">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="arch-head">
+        <h2 class="arch-title">WORK/<span class="scr">Archive</span></h2>
+        <a class="see" href="#reels">see reels ↗</a>
       </div>
-    </article>
-    <article class="job rv">
-      <div class="when">2021 – 2025</div>
-      <div>
-        <h3>Social media &amp; admin support</h3>
-        <p class="where">Good Spirits In Home Care Services</p>
-        <p>Ran the company's social media and made its flyers, alongside timesheets and day-to-day admin.</p>
+      <nav class="filters" aria-label="Jump to work">
+        <a href="#reels">all</a><span>/</span><a href="#reels">reels</a><span>/</span><a href="#concepts">concepts</a><span>/</span><a href="#feed">feed design</a><span>/</span><a href="#drafts">drafts</a><span>/</span><a href="#diary">photo diary</a>
+      </nav>
+      <div class="arch-grid">
+        <ul class="index">
+          <li><a href="#reels" data-peek="img/poster_showreel.jpg"><span>The showreel<sup>26</sup></span> <small>video</small></a></li>
+          <li><a href="#concepts" data-peek="cala/01.jpg"><span>CALA<sup>26</sup></span> <small>campaign</small></a></li>
+          <li><a href="#lune" data-peek="lune/02.jpg"><span>Maison Lune<sup>26</sup></span> <small>feed concept</small></a></li>
+          <li><a href="#reels" data-peek="img/poster_hotel.jpg"><span>Hotel &amp; travel<sup>26</sup></span> <small>reel</small></a></li>
+          <li><a href="#feed" data-peek="work/rb_1.jpg"><span>Booked Feed Studio<sup>26</sup></span> <small>feed design</small></a></li>
+          <li><a href="#drafts" data-peek="drafts/p13_01.jpg"><span>A night in Savannah<sup>26</sup></span> <small>carousel</small></a></li>
+          <li><a href="#diary" data-peek="photo/sav_palm2.jpg"><span>Photo diary<sup>∞</sup></span> <small>digicam</small></a></li>
+        </ul>
+        <div class="selected">
+          <h3>Selected<br>work</h3>
+          <div class="sel-grid">
+            <figure><div class="ht t-pink"><img src="cala/01.jpg" alt="CALA campaign cover"></div><figcaption><b>CALA</b> · campaign concept</figcaption></figure>
+            <figure><div class="ht t-lime"><img src="lune/03.jpg" alt="Maison Lune concept feed"></div><figcaption><b>Maison Lune</b> · feed concept</figcaption></figure>
+            <figure><div class="ht t-peri"><img src="img/poster_hotel.jpg" alt="Hotel and travel reel cover"></div><figcaption><b>Hotel reel</b> · filmed &amp; edited</figcaption></figure>
+            <figure><div class="ht t-orange"><img src="work/p11.jpg" alt="5 details that make your page look expensive"></div><figcaption><b>Booked Feed</b> · carousel</figcaption></figure>
+            <figure><div class="ht t-lilac"><img src="drafts/p13_01.jpg" alt="A night in Savannah carousel cover"></div><figcaption><b>Savannah</b> · hotel content</figcaption></figure>
+            <figure><div class="ht t-pink"><img src="img/poster_explainer.jpg" alt="Why book direct explainer video"></div><figcaption><b>Explainer</b> · 3 styles</figcaption></figure>
+          </div>
+        </div>
       </div>
-    </article>
-    <article class="job rv">
-      <div class="when">ONGOING</div>
-      <div>
-        <h3>Content creator</h3>
-        <p class="where">TikTok, 16,000+ audience</p>
-        <p>Grew my own audience with short-form video, learning what makes people stop, watch and save.</p>
-      </div>
-    </article>
-    <article class="job rv">
-      <div class="when">2021</div>
-      <div>
-        <h3>Customer service</h3>
-        <p class="where">Harris Teeter</p>
-        <p>Retail and customer service, where I learned how real customers think and talk.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="page" id="tools">
-  <p class="num">[03]</p>
-  <h2 class="rv">what's in <em>my bag?</em></h2>
-  <p class="lede rv">Everything I make, I make from my phone and my iPad. No studio needed.</p>
-  <div class="tools">
-    <div class="tool rv"><h3>Canon PowerShot</h3><p>for the flash-at-night digicam look</p></div>
-    <div class="tool rv"><h3>iPhone</h3><p>for crisp video and quick reels on the go</p></div>
-    <div class="tool rv"><h3>CapCut</h3><p>cuts, pacing, captions and sound</p></div>
-    <div class="tool rv"><h3>Canva</h3><p>feeds, carousels, flyers and mockups</p></div>
-    <div class="tool rv"><h3>iPad</h3><p>planning, moodboards and edits anywhere</p></div>
-    <div class="tool rv"><h3>A good eye</h3><p>knowing what to leave out</p></div>
-  </div>
-</section>
-
-<section class="page" id="work">
-  <p class="num">[04]</p>
-  <h2 class="rv">watch <em>my work</em></h2>
-  <p class="lede rv">Filmed, edited and animated by me. Pick one and press play.</p>
-  <div class="reels">
-    <figure class="reel rv">
-      <video src="video/showreel.mp4" poster="img/poster_showreel.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>the showreel</h3>
-      <p>Clips, digicam photos and design work, cut fast.</p>
-    </figure>
-    <figure class="reel rv">
-      <video src="video/hotel_reel.mp4" poster="img/poster_hotel.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>hotel &amp; travel reel</h3>
-      <p>Lobbies, rooms, dining and nights on the water.</p>
-    </figure>
-    <figure class="reel rv">
-      <video src="video/surprise_ad.mp4" poster="img/poster_ad.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>the ad you didn't see coming</h3>
-      <p>A travel diary that turns out to be a hotel ad. Concept for Maison Lune.</p>
-    </figure>
-    <figure class="reel rv">
-      <video src="video/cala_reel.mp4" poster="img/poster_cala.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>CALA campaign reel</h3>
-      <p>A concept perfume campaign, slide by slide.</p>
-    </figure>
-    <figure class="reel rv">
-      <video src="video/dream_reel.mp4" poster="img/poster_dream.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>faceless vibe reel</h3>
-      <p>My own travel clips with an on-screen story.</p>
-    </figure>
-    <figure class="reel rv">
-      <video src="video/solo_reel.mp4" poster="img/poster_solo.jpg" controls playsinline muted preload="metadata"></video>
-      <h3>solo travel reel</h3>
-      <p>Why I travel solo, told through views I filmed myself.</p>
-    </figure>
-  </div>
-</section>
-
-<section class="page" id="concepts">
-  <p class="num">[05]</p>
-  <h2 class="rv">concept: <em>CALA</em></h2>
-  <p class="lede rv">Concept project: a summer perfume campaign, built from zero.</p>
-  <ul class="tags rv"><li>Creative direction</li><li>Campaign concept</li><li>Art direction</li><li>Launch strategy</li></ul>
-  <div class="track" tabindex="0" aria-label="CALA concept slides, swipe to see more">
-    <img src="cala/01.jpg" alt="CALA campaign cover: every summer has a cove">
-    <img src="cala/02.jpg" alt="The concept: the hidden cove">
-    <img src="cala/03.jpg" alt="Moodboard of sunset water, cold glass, chrome and palms">
-    <img src="cala/04.jpg" alt="Five references that inspired the campaign">
-    <img src="cala/05.jpg" alt="The palette: cove turquoise, shell pink, chrome, warm sand, night water">
-    <img src="cala/06.jpg" alt="The shot list: hero, lifestyle, detail, cold shot, night">
-    <img src="cala/07.jpg" alt="The campaign line: every summer has a cove">
-    <img src="cala/08.jpg" alt="The rollout: tease, reveal, drop day">
-  </div>
-  <p class="caption">Product images are AI concept visuals. Concept, art direction and layouts by me.</p>
-
-  <h2 class="concept-title rv">concept: <em>Maison Lune</em></h2>
-  <p class="lede rv">Concept project: a full Instagram feed for a made-up boutique hotel.</p>
-  <ul class="tags rv"><li>Feed design</li><li>Content plan</li><li>Hotel marketing</li><li>Photography</li></ul>
-  <div class="track" tabindex="0" aria-label="Maison Lune concept slides, swipe to see more">
-    <img src="lune/01.jpg" alt="Let's design a feed: boutique hotel edition cover">
-    <img src="lune/02.jpg" alt="Maison Lune Instagram profile mockup with a 9-post grid">
-    <img src="lune/03.jpg" alt="The full Maison Lune concept feed">
-    <img src="lune/04.jpg" alt="Row 1: the arrival">
-    <img src="lune/05.jpg" alt="Row 2: the details">
-    <img src="lune/06.jpg" alt="Row 3: after dark">
-  </div>
-  <p class="caption">Not a real client. Every photo in this feed was shot by me on my digicam.</p>
-</section>
-
-<section class="page" id="feed">
-  <p class="num">[06]</p>
-  <h2 class="rv">feed <em>design</em></h2>
-  <p class="lede rv">Carousels and posts I designed for Booked Feed Studio.</p>
-  <div class="feed">
-    <img src="work/muted_7.jpg" alt="Nice to meet you carousel cover" loading="lazy">
-    <img src="work/rb_1.jpg" alt="Red poster: post like you're already booked" loading="lazy">
-    <img src="work/muted_3.jpg" alt="Let's design a feed, boutique hotel edition" loading="lazy">
-    <img src="work/p11.jpg" alt="5 details that make your page look expensive" loading="lazy">
-    <img src="work/muted_6.jpg" alt="Shot on my digicam, after dark edition" loading="lazy">
-    <img src="work/rb_3.jpg" alt="Red poster: your feed is your storefront" loading="lazy">
-    <img src="work/muted_4.jpg" alt="5 reasons your page isn't getting you booked" loading="lazy">
-    <img src="work/muted_10.jpg" alt="Content obsessions carousel cover" loading="lazy">
-  </div>
-</section>
-
-<section class="page" id="drafts">
-  <p class="num">[07]</p>
-  <h2 class="rv">in the <em>drafts</em></h2>
-  <p class="lede rv">Booked Feed Studio carousels I designed and lined up to post next. Swipe through each one.</p>
-
-  <div class="draft rv">
-    <h3>a night in savannah</h3>
-    <p class="meta">9 slides · hotel content from my own stay</p>
-    <div class="track" tabindex="0" aria-label="a night in savannah slides">
-      <img src="drafts/p13_01.jpg" alt="a night in savannah, slide 1" loading="lazy">
-      <img src="drafts/p13_02.jpg" alt="a night in savannah, slide 2" loading="lazy">
-      <img src="drafts/p13_03.jpg" alt="a night in savannah, slide 3" loading="lazy">
-      <img src="drafts/p13_04.jpg" alt="a night in savannah, slide 4" loading="lazy">
-      <img src="drafts/p13_05.jpg" alt="a night in savannah, slide 5" loading="lazy">
-      <img src="drafts/p13_06.jpg" alt="a night in savannah, slide 6" loading="lazy">
-      <img src="drafts/p13_07.jpg" alt="a night in savannah, slide 7" loading="lazy">
-      <img src="drafts/p13_08.jpg" alt="a night in savannah, slide 8" loading="lazy">
-      <img src="drafts/p13_09.jpg" alt="a night in savannah, slide 9" loading="lazy">
     </div>
-  </div>
-
-  <div class="draft rv">
-    <h3>i'm 20 &amp; building my own studio</h3>
-    <p class="meta">8 slides · my story, from my phone</p>
-    <div class="track" tabindex="0" aria-label="i'm 20 and building my own studio slides">
-      <img src="drafts/p12_01.jpg" alt="i'm 20 &amp; building my own studio, slide 1" loading="lazy">
-      <img src="drafts/p12_02.jpg" alt="i'm 20 &amp; building my own studio, slide 2" loading="lazy">
-      <img src="drafts/p12_03.jpg" alt="i'm 20 &amp; building my own studio, slide 3" loading="lazy">
-      <img src="drafts/p12_04.jpg" alt="i'm 20 &amp; building my own studio, slide 4" loading="lazy">
-      <img src="drafts/p12_05.jpg" alt="i'm 20 &amp; building my own studio, slide 5" loading="lazy">
-      <img src="drafts/p12_06.jpg" alt="i'm 20 &amp; building my own studio, slide 6" loading="lazy">
-      <img src="drafts/p12_07.jpg" alt="i'm 20 &amp; building my own studio, slide 7" loading="lazy">
-      <img src="drafts/p12_08.jpg" alt="i'm 20 &amp; building my own studio, slide 8" loading="lazy">
-    </div>
-  </div>
-
-  <div class="draft rv">
-    <h3>5 posts every hotel should make</h3>
-    <p class="meta">7 slides · tips for hotels</p>
-    <div class="track" tabindex="0" aria-label="5 posts every hotel should make slides">
-      <img src="drafts/p08_01.jpg" alt="5 posts every hotel should make, slide 1" loading="lazy">
-      <img src="drafts/p08_02.jpg" alt="5 posts every hotel should make, slide 2" loading="lazy">
-      <img src="drafts/p08_03.jpg" alt="5 posts every hotel should make, slide 3" loading="lazy">
-      <img src="drafts/p08_04.jpg" alt="5 posts every hotel should make, slide 4" loading="lazy">
-      <img src="drafts/p08_05.jpg" alt="5 posts every hotel should make, slide 5" loading="lazy">
-      <img src="drafts/p08_06.jpg" alt="5 posts every hotel should make, slide 6" loading="lazy">
-      <img src="drafts/p08_07.jpg" alt="5 posts every hotel should make, slide 7" loading="lazy">
-    </div>
-  </div>
-
-  <div class="draft rv">
-    <h3>brand fonts, pt. 2</h3>
-    <p class="meta">7 slides · free fonts worth saving</p>
-    <div class="track" tabindex="0" aria-label="brand fonts pt. 2 slides">
-      <img src="drafts/p05_01.jpg" alt="brand fonts, pt. 2, slide 1" loading="lazy">
-      <img src="drafts/p05_02.jpg" alt="brand fonts, pt. 2, slide 2" loading="lazy">
-      <img src="drafts/p05_03.jpg" alt="brand fonts, pt. 2, slide 3" loading="lazy">
-      <img src="drafts/p05_04.jpg" alt="brand fonts, pt. 2, slide 4" loading="lazy">
-      <img src="drafts/p05_05.jpg" alt="brand fonts, pt. 2, slide 5" loading="lazy">
-      <img src="drafts/p05_06.jpg" alt="brand fonts, pt. 2, slide 6" loading="lazy">
-      <img src="drafts/p05_07.jpg" alt="brand fonts, pt. 2, slide 7" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="page" id="diary">
-  <p class="num">[08]</p>
-  <h2 class="rv">photo <em>diary</em></h2>
-  <p class="lede rv">Real places, really there. Shot on my digicam and phone.</p>
-  <div class="diary">
-    <figure class="rv"><img src="photo/skyliner.jpg" alt="Gondolas gliding over palm trees on a sunny day"><figcaption>over the palms</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_fountain.jpg" alt="Round fountain print over a hotel bed in Savannah"><figcaption>savannah, framed</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_bluewall.jpg" alt="Blue stone wall with gold veins"><figcaption>blue stone</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_shower.jpg" alt="Green tile bathroom with a lit mirror"><figcaption>green on green</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_palm2.jpg" alt="Palms lit at night outside a hotel"><figcaption>the arrival, savannah</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_chevron.jpg" alt="Marble and chevron tile floor"><figcaption>look down</figcaption></figure>
-    <figure class="rv"><img src="photo/sav_closet2.jpg" alt="Teal crackle closet wall with hangers"><figcaption>even the closet</figcaption></figure>
-    <figure class="rv"><img src="photo/onyx.jpg" alt="Glowing onyx wall in a hotel"><figcaption>warm light, always</figcaption></figure>
-    <figure class="rv"><img src="photo/boat.jpg" alt="Boat with string lights at a dock at night"><figcaption>after dark</figcaption></figure>
-    <figure class="rv"><img src="photo/robes.jpg" alt="Hotel robes on marble"><figcaption>the details</figcaption></figure>
-    <figure class="rv"><img src="photo/c_staircase.jpg" alt="Spiral staircase in a hotel lobby"><figcaption>the arrival</figcaption></figure>
-    <figure class="rv"><img src="photo/signs.jpg" alt="Signpost with string lights at night"><figcaption>which way?</figcaption></figure>
-    <figure class="rv"><img src="photo/canal.jpg" alt="Water at dusk under a pink sky"><figcaption>dusk on the water</figcaption></figure>
-    <figure class="rv"><img src="photo/flowers.jpg" alt="Flowers lit by flash at night"><figcaption>flash on</figcaption></figure>
-    <figure class="rv"><img src="photo/lamp.jpg" alt="Hotel lamp by the balcony window"><figcaption>the room</figcaption></figure>
-    <figure class="rv"><img src="photo/neon.jpg" alt="City lights at night"><figcaption>city lights</figcaption></figure>
-    <figure class="rv"><img src="photo/bathroom.jpg" alt="Marble hotel bathroom with a lit mirror"><figcaption>marble everything</figcaption></figure>
-    <figure class="rv"><img src="photo/c_palms.jpg" alt="Palm trees at sunset"><figcaption>palms at dusk</figcaption></figure>
-    <figure class="rv"><img src="photo/lobby.jpg" alt="Hotel lobby at night"><figcaption>the lobby</figcaption></figure>
-  </div>
-</section>
-
-<section class="page" id="create">
-  <p class="num">[09]</p>
-  <h2 class="rv">what i <em>create</em></h2>
-  <ul class="create rv">
-    <li>Reels &amp; TikToks</li>
-    <li>Feed design &amp; planning</li>
-    <li>Photo content</li>
-    <li>Hotel &amp; travel content</li>
-    <li>UGC &amp; voiceovers</li>
-    <li>Campaign concepts</li>
-    <li>Captions &amp; hooks</li>
-  </ul>
-  <a class="pkg rv" href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">see packages &amp; prices &rarr;</a>
-</section>
-
-<section class="page" id="process">
-  <p class="num">[10]</p>
-  <h2 class="rv">how i <em>work</em></h2>
-  <p class="lede rv">Simple, remote and easy on your schedule.</p>
-  <div class="steps">
-    <div class="step rv"><span class="n">01</span><h3>Free mini audit</h3><p>I look at your page and send 3 quick fixes you can use right away.</p><span class="hand">no strings</span></div>
-    <div class="step rv"><span class="n">02</span><h3>Plan &amp; moodboard</h3><p>We pick your look, your colors and the posts that will bring in bookings.</p><span class="hand">your vibe, on paper</span></div>
-    <div class="step rv"><span class="n">03</span><h3>Create</h3><p>I shoot, edit and design your reels, photos and posts. No filming day needed from you.</p><span class="hand">real, not AI</span></div>
-    <div class="step rv"><span class="n">04</span><h3>Post &amp; get booked</h3><p>You get ready-to-post content with captions and hooks, or I post it for you.</p><span class="hand">then we repeat</span></div>
-  </div>
-</section>
-
-<section class="contact-card" id="contact">
-  <h2 class="rv">thank <em>you</em></h2>
-  <p class="sub rv">let's make something people want to book</p>
-  <div class="links rv">
-    <div><b>Email</b><span><a href="mailto:Sorayaskyes@gmail.com">Sorayaskyes@gmail.com</a> <button type="button" id="copy">Copy</button></span></div>
-    <div><b>Instagram</b><a href="https://www.instagram.com/bookedfeedstudios">@bookedfeedstudios</a></div>
-    <div><b>TikTok</b><a href="https://www.tiktok.com/@bookedfeedstudios">@bookedfeedstudios</a></div>
-    <div><b>Packages</b><a href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">Booked Feed Studio</a></div>
-  </div>
-</section>
-
+  </section>
 </div>
-<footer>Soraya Alexander · Booked Feed Studio</footer>
+
+<!-- reels -->
+<section class="block b-peri" id="reels">
+  <div class="wrap">
+    <p class="label" style="color:#fff">[01] reels</p>
+    <h2 class="h-big rv">Our worlds,<br><span class="soft">selected</span> reels</h2>
+    <ul class="worlds rv">
+      <li><span>Hotels &amp; travel</span><span>↗ 2026</span></li>
+      <li><span>Concept campaigns</span><span>↗ 2026</span></li>
+      <li><span>Spec edits &amp; explainers</span><span>↗ 2026</span></li>
+    </ul>
+    <div class="reel-list">
+      <figure class="reel rv"><video src="video/showreel.mp4" poster="img/poster_showreel.jpg" controls playsinline muted preload="none"></video><span class="yr">showreel</span><h3>the showreel</h3><p>Clips, digicam photos and design work, cut fast.</p></figure>
+      <figure class="reel rv"><video src="video/hotel_reel.mp4" poster="img/poster_hotel.jpg" controls playsinline muted preload="none"></video><span class="yr">hotel</span><h3>hotel &amp; travel</h3><p>Lobbies, rooms, dining and nights on the water.</p></figure>
+      <figure class="reel rv"><video src="video/surprise_ad.mp4" poster="img/poster_ad.jpg" controls playsinline muted preload="none"></video><span class="yr">concept ad</span><h3>the ad you didn't see coming</h3><p>A travel diary that turns out to be a hotel ad.</p></figure>
+      <figure class="reel rv"><video src="video/cala_reel.mp4" poster="img/poster_cala.jpg" controls playsinline muted preload="none"></video><span class="yr">campaign</span><h3>CALA reel</h3><p>A concept perfume campaign, slide by slide.</p></figure>
+      <figure class="reel rv"><video src="video/snowball_spec_edit.mp4" poster="img/poster_snowball.jpg" controls playsinline muted preload="none"></video><span class="yr">spec edit</span><h3>book-now promo</h3><p>A motion promo built for a booking offer.</p></figure>
+      <figure class="reel rv"><video src="video/explainer_3_styles.mp4" poster="img/poster_explainer.jpg" controls playsinline muted preload="none"></video><span class="yr">explainer</span><h3>why book direct?</h3><p>One explainer, three animation styles.</p></figure>
+      <figure class="reel rv"><video src="video/dream_reel.mp4" poster="img/poster_dream.jpg" controls playsinline muted preload="none"></video><span class="yr">faceless</span><h3>faceless vibe reel</h3><p>My own travel clips with an on-screen story.</p></figure>
+      <figure class="reel rv"><video src="video/solo_reel.mp4" poster="img/poster_solo.jpg" controls playsinline muted preload="none"></video><span class="yr">travel</span><h3>solo travel</h3><p>Why I travel solo, told through views I filmed.</p></figure>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- concepts -->
+  <section class="sec" id="concepts">
+    <p class="label">[02] concepts</p>
+    <div class="split rv">
+      <div class="left">
+        <div class="ht t-lilac"><img src="cala/01.jpg" alt="CALA campaign cover: every summer has a cove"></div>
+        <div class="ht t-orange"><img src="cala/03.jpg" alt="CALA moodboard"></div>
+      </div>
+      <div class="right">
+        <h3>CALA</h3>
+        <p style="margin:0;font-weight:700">A summer perfume campaign, built from zero.</p>
+        <p class="kicker">In this project, I covered:</p>
+        <ol>
+          <li>01 · The concept: the hidden cove</li>
+          <li>02 · Moodboard &amp; five references</li>
+          <li>03 · The palette</li>
+          <li>04 · The shot list</li>
+          <li>05 · The campaign line</li>
+          <li>06 · The rollout: tease, reveal, drop day</li>
+        </ol>
+        <a class="btn" href="#cala-slides">See the slides →</a>
+      </div>
+    </div>
+    <div class="track" id="cala-slides" tabindex="0" aria-label="CALA concept slides, swipe to see more">
+      <img src="cala/01.jpg" alt="CALA campaign cover: every summer has a cove" loading="lazy">
+      <img src="cala/02.jpg" alt="The concept: the hidden cove" loading="lazy">
+      <img src="cala/03.jpg" alt="Moodboard of sunset water, cold glass, chrome and palms" loading="lazy">
+      <img src="cala/04.jpg" alt="Five references that inspired the campaign" loading="lazy">
+      <img src="cala/05.jpg" alt="The palette" loading="lazy">
+      <img src="cala/06.jpg" alt="The shot list" loading="lazy">
+      <img src="cala/07.jpg" alt="The campaign line: every summer has a cove" loading="lazy">
+      <img src="cala/08.jpg" alt="The rollout: tease, reveal, drop day" loading="lazy">
+    </div>
+    <p class="note">Product images are AI concept visuals. Concept, art direction and layouts by me.</p>
+
+    <div class="binder rv" id="lune" style="margin-top:70px">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="arch-head">
+        <h2 class="arch-title">Maison<span class="scr"> Lune</span></h2>
+        <span class="see">feed concept ⁽²⁶⁾</span>
+      </div>
+      <p class="lede" style="margin-top:14px">A full Instagram feed for a made-up boutique hotel, shot on my digicam.</p>
+      <ul class="tagrow"><li>Feed design</li><li>Content plan</li><li>Hotel marketing</li><li>Photography</li></ul>
+      <div class="track" tabindex="0" aria-label="Maison Lune concept slides, swipe to see more">
+        <img src="lune/01.jpg" alt="Let's design a feed: boutique hotel edition cover" loading="lazy">
+        <img src="lune/02.jpg" alt="Maison Lune Instagram profile mockup" loading="lazy">
+        <img src="lune/03.jpg" alt="The full Maison Lune concept feed" loading="lazy">
+        <img src="lune/04.jpg" alt="Row 1: the arrival" loading="lazy">
+        <img src="lune/05.jpg" alt="Row 2: the details" loading="lazy">
+        <img src="lune/06.jpg" alt="Row 3: after dark" loading="lazy">
+      </div>
+      <p class="note">Not a real client. Every photo in this feed was shot by me.</p>
+    </div>
+  </section>
+
+  <!-- feed design -->
+  <section class="sec" id="feed">
+    <p class="label">[03] feed design</p>
+    <h2 class="h-ed rv">feed <span class="scr">design</span></h2>
+    <p class="lede rv">Carousels and posts I designed for Booked Feed Studio. Tap one to see it in full color.</p>
+    <div class="feed">
+      <div class="ht t-pink rv"><img src="work/muted_7.jpg" alt="Nice to meet you carousel cover" loading="lazy"></div>
+      <div class="ht t-lime rv"><img src="work/rb_1.jpg" alt="Red poster: post like you're already booked" loading="lazy"></div>
+      <div class="ht t-peri rv"><img src="work/muted_3.jpg" alt="Let's design a feed, boutique hotel edition" loading="lazy"></div>
+      <div class="ht t-orange rv"><img src="work/p11.jpg" alt="5 details that make your page look expensive" loading="lazy"></div>
+      <div class="ht t-lilac rv"><img src="work/muted_6.jpg" alt="Shot on my digicam, after dark edition" loading="lazy"></div>
+      <div class="ht t-pink rv"><img src="work/rb_3.jpg" alt="Red poster: your feed is your storefront" loading="lazy"></div>
+      <div class="ht t-lime rv"><img src="work/muted_4.jpg" alt="5 reasons your page isn't getting you booked" loading="lazy"></div>
+      <div class="ht t-peri rv"><img src="work/muted_10.jpg" alt="Content obsessions carousel cover" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- drafts -->
+  <section class="sec" id="drafts">
+    <p class="label">[04] in the drafts</p>
+    <div class="gridpaper rv to-draw">
+      <h2 class="projects-title">in the <span>drafts</span></h2>
+      <p class="sub">a glimpse of what's posting next. each one is a step in my growth, and i'm ready for what's next ✶</p>
+      <svg class="doodle twinkle" style="right:26px;top:30px;width:56px;height:56px;color:var(--pink)" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+      <svg class="doodle heart" style="right:90px;top:90px;width:40px;height:40px;color:var(--peri)" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 34 C6 24 2 16 6 10 C10 4 18 6 20 12 C22 6 30 4 34 10 C38 16 34 24 20 34Z"/></svg>
+
+      <div class="draft">
+        <span class="clip" aria-hidden="true"></span>
+        <h3>a night in savannah</h3><p class="meta">9 slides · hotel content from my own stay</p>
+        <div class="track" tabindex="0" aria-label="a night in savannah slides">
+          <img src="drafts/p13_01.jpg" alt="a night in savannah, slide 1" loading="lazy"><img src="drafts/p13_02.jpg" alt="slide 2" loading="lazy"><img src="drafts/p13_03.jpg" alt="slide 3" loading="lazy"><img src="drafts/p13_04.jpg" alt="slide 4" loading="lazy"><img src="drafts/p13_05.jpg" alt="slide 5" loading="lazy"><img src="drafts/p13_06.jpg" alt="slide 6" loading="lazy"><img src="drafts/p13_07.jpg" alt="slide 7" loading="lazy"><img src="drafts/p13_08.jpg" alt="slide 8" loading="lazy"><img src="drafts/p13_09.jpg" alt="slide 9" loading="lazy">
+        </div>
+      </div>
+      <div class="draft">
+        <span class="clip" aria-hidden="true"></span>
+        <h3>i'm 20 &amp; building my own studio</h3><p class="meta">8 slides · my story, from my phone</p>
+        <div class="track" tabindex="0" aria-label="i'm 20 and building my own studio slides">
+          <img src="drafts/p12_01.jpg" alt="i'm 20 and building my own studio, slide 1" loading="lazy"><img src="drafts/p12_02.jpg" alt="slide 2" loading="lazy"><img src="drafts/p12_03.jpg" alt="slide 3" loading="lazy"><img src="drafts/p12_04.jpg" alt="slide 4" loading="lazy"><img src="drafts/p12_05.jpg" alt="slide 5" loading="lazy"><img src="drafts/p12_06.jpg" alt="slide 6" loading="lazy"><img src="drafts/p12_07.jpg" alt="slide 7" loading="lazy"><img src="drafts/p12_08.jpg" alt="slide 8" loading="lazy">
+        </div>
+      </div>
+      <div class="draft">
+        <span class="clip" aria-hidden="true"></span>
+        <h3>5 posts every hotel should make</h3><p class="meta">7 slides · tips for hotels</p>
+        <div class="track" tabindex="0" aria-label="5 posts every hotel should make slides">
+          <img src="drafts/p08_01.jpg" alt="5 posts every hotel should make, slide 1" loading="lazy"><img src="drafts/p08_02.jpg" alt="slide 2" loading="lazy"><img src="drafts/p08_03.jpg" alt="slide 3" loading="lazy"><img src="drafts/p08_04.jpg" alt="slide 4" loading="lazy"><img src="drafts/p08_05.jpg" alt="slide 5" loading="lazy"><img src="drafts/p08_06.jpg" alt="slide 6" loading="lazy"><img src="drafts/p08_07.jpg" alt="slide 7" loading="lazy">
+        </div>
+      </div>
+      <div class="draft">
+        <span class="clip" aria-hidden="true"></span>
+        <h3>brand fonts, pt. 2</h3><p class="meta">7 slides · free fonts worth saving</p>
+        <div class="track" tabindex="0" aria-label="brand fonts pt. 2 slides">
+          <img src="drafts/p05_01.jpg" alt="brand fonts pt. 2, slide 1" loading="lazy"><img src="drafts/p05_02.jpg" alt="slide 2" loading="lazy"><img src="drafts/p05_03.jpg" alt="slide 3" loading="lazy"><img src="drafts/p05_04.jpg" alt="slide 4" loading="lazy"><img src="drafts/p05_05.jpg" alt="slide 5" loading="lazy"><img src="drafts/p05_06.jpg" alt="slide 6" loading="lazy"><img src="drafts/p05_07.jpg" alt="slide 7" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- photo diary -->
+  <section class="sec" id="diary">
+    <p class="label">[05] photo diary</p>
+    <h2 class="h-ed rv">photo <span class="scr">diary</span></h2>
+    <p class="lede rv">Real places, really there. Shot on my digicam and phone.</p>
+    <div class="diary">
+      <figure class="pol rv"><span class="clip" aria-hidden="true"></span><img src="photo/skyliner.jpg" alt="Gondolas gliding over palm trees on a sunny day" loading="lazy"><figcaption>over the palms</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/sav_fountain.jpg" alt="Round fountain print over a hotel bed in Savannah" loading="lazy"><figcaption>savannah, framed</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/sav_bluewall.jpg" alt="Blue stone wall with gold veins" loading="lazy"><figcaption>blue stone</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/sav_shower.jpg" alt="Green tile bathroom with a lit mirror" loading="lazy"><figcaption>green on green</figcaption></figure>
+      <figure class="pol rv"><span class="clip" aria-hidden="true"></span><img src="photo/sav_palm2.jpg" alt="Palms lit at night outside a hotel" loading="lazy"><figcaption>the arrival, savannah</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/sav_chevron.jpg" alt="Marble and chevron tile floor" loading="lazy"><figcaption>look down</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/sav_closet2.jpg" alt="Teal crackle closet wall with hangers" loading="lazy"><figcaption>even the closet</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/onyx.jpg" alt="Glowing onyx wall in a hotel" loading="lazy"><figcaption>warm light, always</figcaption></figure>
+      <figure class="pol rv"><span class="clip" aria-hidden="true"></span><img src="photo/boat.jpg" alt="Boat with string lights at a dock at night" loading="lazy"><figcaption>after dark</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/robes.jpg" alt="Hotel robes on marble" loading="lazy"><figcaption>the details</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/c_staircase.jpg" alt="Spiral staircase in a hotel lobby" loading="lazy"><figcaption>the arrival</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/signs.jpg" alt="Signpost with string lights at night" loading="lazy"><figcaption>which way?</figcaption></figure>
+      <figure class="pol rv"><span class="clip" aria-hidden="true"></span><img src="photo/canal.jpg" alt="Water at dusk under a pink sky" loading="lazy"><figcaption>dusk on the water</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/flowers.jpg" alt="Flowers lit by flash at night" loading="lazy"><figcaption>flash on</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/lamp.jpg" alt="Hotel lamp by the balcony window" loading="lazy"><figcaption>the room</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/neon.jpg" alt="City lights at night" loading="lazy"><figcaption>city lights</figcaption></figure>
+      <figure class="pol rv"><span class="clip" aria-hidden="true"></span><img src="photo/bathroom.jpg" alt="Marble hotel bathroom with a lit mirror" loading="lazy"><figcaption>marble everything</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/c_palms.jpg" alt="Palm trees at sunset" loading="lazy"><figcaption>palms at dusk</figcaption></figure>
+      <figure class="pol rv"><span class="tape" aria-hidden="true"></span><img src="photo/lobby.jpg" alt="Hotel lobby at night" loading="lazy"><figcaption>the lobby</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="sec" id="about">
+    <p class="label">[06] about</p>
+    <div class="about">
+      <div class="rv">
+        <h2 class="h-ed">hi, i'm <span class="scr">soraya</span></h2>
+        <p>I make warm, glam, real content for small businesses, hotels and brands: short-form video, feed design, photos and campaign ideas that make people want to book.</p>
+        <p>My look is luxury hotels and marble shot like a travel diary, not an ad. Flash at night, soft light in the day, and the little details people remember.</p>
+        <ul class="bag">
+          <li>Canon PowerShot<span>digicam look</span></li>
+          <li>iPhone<span>quick reels</span></li>
+          <li>CapCut<span>cuts &amp; sound</span></li>
+          <li>Canva<span>feeds &amp; carousels</span></li>
+          <li>iPad<span>edits anywhere</span></li>
+        </ul>
+      </div>
+      <div class="facts rv">
+        <h3>quick facts</h3>
+        <ul>
+          <li>Founder of Booked Feed Studio, a creative studio for small businesses</li>
+          <li>Built a TikTok audience of 16,000+</li>
+          <li>4 years running social media for a local business</li>
+          <li>Shoots on iPhone and a Canon PowerShot digicam</li>
+          <li>Valid U.S. passport, ready to travel</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="xp">
+      <li class="rv"><div><h3>Booked Feed Studio<sup>2026–now</sup></h3><p class="where">Founder &amp; creative lead</p></div><p>Short-form video, feed design, photo content, UGC and creative direction for small businesses, hotels and brands, all done remotely.</p></li>
+      <li class="rv"><div><h3>Good Spirits In Home Care<sup>2021–25</sup></h3><p class="where">Social media &amp; admin support</p></div><p>Ran the company's social media and made its flyers, alongside timesheets and day-to-day admin.</p></li>
+      <li class="rv"><div><h3>TikTok<sup>ongoing</sup></h3><p class="where">Content creator, 16,000+ audience</p></div><p>Grew my own audience with short-form video, learning what makes people stop, watch and save.</p></li>
+      <li class="rv"><div><h3>Harris Teeter<sup>2021</sup></h3><p class="where">Customer service</p></div><p>Retail and customer service, where I learned how real customers think and talk.</p></li>
+    </ul>
+  </section>
+</div>
+
+<!-- services / process -->
+<section class="block b-mint" id="services">
+  <div class="wrap">
+    <p class="label">[07] services</p>
+    <p class="proc-intro rv">From a quick audit to ready-to-post content, here's how I work with you.</p>
+    <div class="proc">
+      <div class="step rv to-draw">
+        <div class="ill"><svg class="doodle" viewBox="0 0 150 130" aria-hidden="true"><circle pathLength="1" cx="62" cy="58" r="30"/><path pathLength="1" d="M84 80 L118 114"/><path pathLength="1" d="M48 50 C52 42 60 40 66 42"/><path pathLength="1" d="M20 112 C40 104 60 118 80 108"/></svg></div>
+        <h3>Free mini audit</h3><p>I look at your page and send 3 quick fixes you can use right away.</p>
+        <ul><li>Profile check</li><li>3 quick fixes</li><li>No strings</li></ul>
+      </div>
+      <div class="step rv to-draw">
+        <div class="ill"><svg class="doodle" viewBox="0 0 150 130" aria-hidden="true"><rect pathLength="1" x="14" y="18" width="120" height="92" rx="4"/><rect pathLength="1" x="26" y="30" width="44" height="36"/><rect pathLength="1" x="80" y="30" width="42" height="24"/><path pathLength="1" d="M80 66 L122 66 M80 78 L114 78 M26 80 L70 80 M26 92 L60 92"/><path pathLength="1" d="M60 12 L66 24 M92 10 L88 24"/></svg></div>
+        <h3>Plan &amp; moodboard</h3><p>We pick your look, your colors and the posts that will bring in bookings.</p>
+        <ul><li>Colors &amp; fonts</li><li>Post plan</li><li>Your vibe, on paper</li></ul>
+      </div>
+      <div class="step rv to-draw">
+        <div class="ill"><svg class="doodle" viewBox="0 0 150 130" aria-hidden="true"><rect pathLength="1" x="18" y="38" width="112" height="72" rx="8"/><circle pathLength="1" cx="74" cy="74" r="22"/><circle pathLength="1" cx="74" cy="74" r="10"/><path pathLength="1" d="M48 38 L56 24 L92 24 L100 38"/><path pathLength="1" d="M112 52 L120 52"/><path pathLength="1" d="M128 16 C129 22 132 24 138 25 C132 26 129 28 128 34 C127 28 124 26 118 25 C124 24 127 22 128 16Z"/></svg></div>
+        <h3>Create</h3><p>I shoot, edit and design your reels, photos and posts. No filming day needed from you.</p>
+        <ul><li>Reels &amp; TikToks</li><li>Photos</li><li>Carousels</li></ul>
+      </div>
+      <div class="step rv to-draw">
+        <div class="ill"><svg class="doodle" viewBox="0 0 150 130" aria-hidden="true"><rect pathLength="1" x="46" y="8" width="58" height="114" rx="12"/><path pathLength="1" d="M66 18 L84 18"/><path pathLength="1" d="M75 80 C62 71 58 64 61 58 C64 52 72 53 75 59 C78 53 86 52 89 58 C92 64 88 71 75 80Z"/><path pathLength="1" d="M112 40 C124 36 132 44 128 56 M20 66 C14 54 22 44 34 46"/></svg></div>
+        <h3>Post &amp; get booked</h3><p>Ready-to-post content with captions and hooks, or I post it for you.</p>
+        <ul><li>Captions &amp; hooks</li><li>Posting</li><li>Then we repeat</li></ul>
+      </div>
+    </div>
+    <ul class="make rv">
+      <li>Reels &amp; TikToks</li><li>Feed design &amp; planning</li><li>Photo content</li><li>Hotel &amp; travel content</li><li>UGC &amp; voiceovers</li><li>Campaign concepts</li><li>Captions &amp; hooks</li>
+    </ul>
+    <a class="pkg" href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">see packages &amp; prices →</a>
+  </div>
+</section>
+
+<!-- contact -->
+<section class="block b-pink to-draw" id="contact" style="margin-top:0">
+  <svg class="doodle dc1 twinkle" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+  <svg class="doodle dc2 twinkle" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 3 L24.5 15.5 L37 16.5 L27 24.5 L30.5 37 L20 29.5 L9.5 37 L13 24.5 L3 16.5 L15.5 15.5 Z"/></svg>
+  <svg class="doodle dc3" viewBox="0 0 180 70" aria-hidden="true"><path pathLength="1" d="M6 40 C30 70 70 66 100 44 C120 30 140 26 168 34 M154 24 L170 34 L156 44"/></svg>
+  <div class="wrap">
+    <p class="label" style="color:#fff">[08] contact</p>
+    <h2 class="h-big rv">let's make<br>something <span class="scr">people book</span></h2>
+    <div class="links rv">
+      <div><b>Email</b><span><a href="mailto:Sorayaskyes@gmail.com">Sorayaskyes@gmail.com</a><button type="button" id="copy">Copy</button></span></div>
+      <div><b>Instagram</b><a href="https://www.instagram.com/bookedfeedstudios">@bookedfeedstudios</a></div>
+      <div><b>TikTok</b><a href="https://www.tiktok.com/@bookedfeedstudios">@bookedfeedstudios</a></div>
+      <div><b>Packages</b><a href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">Booked Feed Studio</a></div>
+    </div>
+  </div>
+</section>
+<footer>Soraya Alexander · Booked Feed Studio · 2027</footer>
+
+<div class="peek" aria-hidden="true"><img src="" alt=""></div>
 
 <script>
 (function(){
-  var items=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // name letters rise one by one
+  document.querySelectorAll('.mega .ch').forEach(function(c,i){ c.style.animationDelay=(0.05+i*0.05)+'s'; });
+
+  // reveal + draw on scroll
+  var targets=document.querySelectorAll('.rv, .to-draw');
+  if('IntersectionObserver' in window && !reduce){
     var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          if(e.target.classList.contains('to-draw')) e.target.classList.add('drawn');
+          io.unobserve(e.target);
+        }
+      });
     },{threshold:0.12});
-    items.forEach(function(el){ io.observe(el); });
+    document.querySelectorAll('.rv, .to-draw').forEach(function(el){ io.observe(el); });
+    // stagger siblings
+    document.querySelectorAll('.feed > .rv, .reel-list > .rv, .diary > .rv, .proc > .rv').forEach(function(el){
+      var i=Array.prototype.indexOf.call(el.parentNode.children,el);
+      el.style.transitionDelay=((i%4)*0.08)+'s';
+    });
   } else {
-    items.forEach(function(el){ el.classList.add('in'); });
+    targets.forEach(function(el){ el.classList.add('in'); el.classList.add('drawn'); });
   }
+
+  // half-tone photos: tap to see color
+  document.querySelectorAll('.ht').forEach(function(el){
+    el.addEventListener('click',function(){ el.classList.toggle('on'); });
+  });
+
+  // archive list: floating preview follows the cursor (desktop)
+  var peek=document.querySelector('.peek'), pimg=peek.querySelector('img');
+  var fine=window.matchMedia && matchMedia('(pointer: fine)').matches;
+  if(fine){
+    document.querySelectorAll('.index a[data-peek]').forEach(function(a){
+      a.addEventListener('mouseenter',function(){ pimg.src=a.getAttribute('data-peek'); peek.classList.add('show'); });
+      a.addEventListener('mouseleave',function(){ peek.classList.remove('show'); });
+      a.addEventListener('mousemove',function(e){ peek.style.left=(e.clientX+130)+'px'; peek.style.top=e.clientY+'px'; });
+    });
+  }
+
+  // sparkle cursor trail (desktop only)
+  if(fine && !reduce){
+    var last=0, colors=['#EC3F7E','#6C70F0','#D6EA4C','#FF6B2C'];
+    document.addEventListener('mousemove',function(e){
+      var now=Date.now(); if(now-last<70) return; last=now;
+      var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 40 40'); s.setAttribute('class','spark');
+      s.style.left=(e.clientX-7)+'px'; s.style.top=(e.clientY-7)+'px';
+      s.style.color=colors[Math.floor(Math.random()*colors.length)];
+      s.innerHTML='<path fill="currentColor" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/>';
+      document.body.appendChild(s);
+      setTimeout(function(){ s.remove(); },900);
+    });
+  }
+
+  // copy email
   var btn=document.getElementById('copy');
   btn.addEventListener('click',function(){
-    try{navigator.clipboard.writeText('Sorayaskyes@gmail.com').then(function(){btn.textContent='Copied';},function(){btn.textContent='Email above';});}
-    catch(e){btn.textContent='Email above';}
+    try{ navigator.clipboard.writeText('Sorayaskyes@gmail.com').then(function(){btn.textContent='Copied';},function(){btn.textContent='Email above';}); }
+    catch(e){ btn.textContent='Email above'; }
   });
 })();
 </script>
