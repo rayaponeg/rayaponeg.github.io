@@ -196,6 +196,25 @@ sup{font-family:var(--body);font-size:.42em;font-weight:500;vertical-align:.9em;
 .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px;padding:0;list-style:none}
 .tagrow li{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px}
 
+
+/* ---------- concept ads (poster wall) ---------- */
+.ads{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:900px){.ads{grid-template-columns:repeat(2,1fr);gap:14px}}
+.ad{margin:0;cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ad:nth-child(4n+1){transform:rotate(-1.6deg)}
+.ad:nth-child(4n+2){transform:rotate(1.2deg) translateY(18px)}
+.ad:nth-child(4n+3){transform:rotate(-.8deg)}
+.ad:nth-child(4n){transform:rotate(1.8deg) translateY(18px)}
+.ad:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
+.ad img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 16px 34px rgba(20,18,16,.22)}
+.ad figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ad figcaption span:last-child{color:var(--pink)}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.88);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-height:92vh;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.9) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.lightbox p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
 /* ---------- feed design ---------- */
 .feed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media (max-width:820px){.feed{grid-template-columns:repeat(2,1fr)}}
@@ -366,13 +385,14 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
         <a class="see" href="#reels">see reels ↗</a>
       </div>
       <nav class="filters" aria-label="Jump to work">
-        <a href="#reels">all</a><span>/</span><a href="#reels">reels</a><span>/</span><a href="#concepts">concepts</a><span>/</span><a href="#feed">feed design</a><span>/</span><a href="#drafts">drafts</a><span>/</span><a href="#diary">photo diary</a>
+        <a href="#reels">all</a><span>/</span><a href="#reels">reels</a><span>/</span><a href="#concepts">concepts</a><span>/</span><a href="#ads">concept ads</a><span>/</span><a href="#feed">feed design</a><span>/</span><a href="#drafts">drafts</a><span>/</span><a href="#diary">photo diary</a>
       </nav>
       <div class="arch-grid">
         <ul class="index">
           <li><a href="#reels" data-peek="img/poster_showreel.jpg"><span>The showreel<sup>26</sup></span> <small>video</small></a></li>
           <li><a href="#concepts" data-peek="cala/01.jpg"><span>CALA<sup>26</sup></span> <small>campaign</small></a></li>
           <li><a href="#lune" data-peek="lune/02.jpg"><span>Maison Lune<sup>26</sup></span> <small>feed concept</small></a></li>
+          <li><a href="#ads" data-peek="ads/bluejay_slush.jpg"><span>Concept ads<sup>27</sup></span> <small>posters</small></a></li>
           <li><a href="#reels" data-peek="img/poster_hotel.jpg"><span>Hotel &amp; travel<sup>26</sup></span> <small>reel</small></a></li>
           <li><a href="#feed" data-peek="work/rb_1.jpg"><span>Booked Feed Studio<sup>26</sup></span> <small>feed design</small></a></li>
           <li><a href="#drafts" data-peek="drafts/p13_01.jpg"><span>A night in Savannah<sup>26</sup></span> <small>carousel</small></a></li>
@@ -473,9 +493,27 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
     </div>
   </section>
 
+  <!-- concept ads -->
+  <section class="sec" id="ads">
+    <p class="label">[03] concept ads</p>
+    <h2 class="h-ed rv">concept <span class="scr">ads</span></h2>
+    <p class="lede rv">Eight posters for eight made-up brands. Each one plays with a different 2027 poster trend. Tap one to see it big.</p>
+    <div class="ads">
+      <figure class="ad rv"><img src="ads/plush_hour.jpg" alt="Plush Hour concept poster" loading="lazy"><figcaption><span>Plush Hour</span><span>faux fur</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/knot_and_cozy.jpg" alt="Knot &amp; Cozy concept poster" loading="lazy"><figcaption><span>Knot &amp; Cozy</span><span>knitwear</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/bluejay_slush.jpg" alt="Bluejay Slush concept poster" loading="lazy"><figcaption><span>Bluejay Slush</span><span>drinks</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/lime_sunday.jpg" alt="Lime Sunday concept poster" loading="lazy"><figcaption><span>Lime Sunday</span><span>body mist</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/crumb_society.jpg" alt="Crumb Society concept poster" loading="lazy"><figcaption><span>Crumb Society</span><span>bakery</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/casa_limon.jpg" alt="Casa Limón concept poster" loading="lazy"><figcaption><span>Casa Limón</span><span>sundresses</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/hydrangea_hotline.jpg" alt="Hydrangea Hotline concept poster" loading="lazy"><figcaption><span>Hydrangea Hotline</span><span>florist</span></figcaption></figure>
+      <figure class="ad rv"><img src="ads/after_dark_pops.jpg" alt="After Dark Pops concept poster" loading="lazy"><figcaption><span>After Dark Pops</span><span>ice pops</span></figcaption></figure>
+    </div>
+    <p class="note">Not real brands. Models are AI-generated. Concepts, layouts, type and art direction by me.</p>
+  </section>
+
   <!-- feed design -->
   <section class="sec" id="feed">
-    <p class="label">[03] feed design</p>
+    <p class="label">[04] feed design</p>
     <h2 class="h-ed rv">feed <span class="scr">design</span></h2>
     <p class="lede rv">Carousels and posts I designed for Booked Feed Studio. Tap one to see it in full color.</p>
     <div class="feed">
@@ -492,7 +530,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
 
   <!-- drafts -->
   <section class="sec" id="drafts">
-    <p class="label">[04] in the drafts</p>
+    <p class="label">[05] in the drafts</p>
     <div class="gridpaper rv to-draw">
       <h2 class="projects-title">in the <span>drafts</span></h2>
       <p class="sub">a glimpse of what's posting next. each one is a step in my growth, and i'm ready for what's next ✶</p>
@@ -532,7 +570,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
 
   <!-- photo diary -->
   <section class="sec" id="diary">
-    <p class="label">[05] photo diary</p>
+    <p class="label">[06] photo diary</p>
     <h2 class="h-ed rv">photo <span class="scr">diary</span></h2>
     <p class="lede rv">Real places, really there. Shot on my digicam and phone.</p>
     <div class="diary">
@@ -560,7 +598,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
 
   <!-- about -->
   <section class="sec" id="about">
-    <p class="label">[06] about</p>
+    <p class="label">[07] about</p>
     <div class="about">
       <div class="rv">
         <h2 class="h-ed">hi, i'm <span class="scr">soraya</span></h2>
@@ -597,7 +635,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
 <!-- services / process -->
 <section class="block b-mint" id="services">
   <div class="wrap">
-    <p class="label">[07] services</p>
+    <p class="label">[08] services</p>
     <p class="proc-intro rv">From a quick audit to ready-to-post content, here's how I work with you.</p>
     <div class="proc">
       <div class="step rv to-draw">
@@ -634,7 +672,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
   <svg class="doodle dc2 twinkle" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M20 3 L24.5 15.5 L37 16.5 L27 24.5 L30.5 37 L20 29.5 L9.5 37 L13 24.5 L3 16.5 L15.5 15.5 Z"/></svg>
   <svg class="doodle dc3" viewBox="0 0 180 70" aria-hidden="true"><path pathLength="1" d="M6 40 C30 70 70 66 100 44 C120 30 140 26 168 34 M154 24 L170 34 L156 44"/></svg>
   <div class="wrap">
-    <p class="label" style="color:#fff">[08] contact</p>
+    <p class="label" style="color:#fff">[09] contact</p>
     <h2 class="h-big rv">let's make<br>something <span class="scr">people book</span></h2>
     <div class="links rv">
       <div><b>Email</b><span><a href="mailto:Sorayaskyes@gmail.com">Sorayaskyes@gmail.com</a><button type="button" id="copy">Copy</button></span></div>
@@ -647,6 +685,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
 <footer>Soraya Alexander · Booked Feed Studio · 2027</footer>
 
 <div class="peek" aria-hidden="true"><img src="" alt=""></div>
+<div class="lightbox" role="dialog" aria-label="Poster preview"><img src="" alt=""><p>tap anywhere to close</p></div>
 
 <script>
 (function(){
@@ -669,7 +708,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
     },{threshold:0.12});
     document.querySelectorAll('.rv, .to-draw').forEach(function(el){ io.observe(el); });
     // stagger siblings
-    document.querySelectorAll('.feed > .rv, .reel-list > .rv, .diary > .rv, .proc > .rv').forEach(function(el){
+    document.querySelectorAll('.feed > .rv, .ads > .rv, .reel-list > .rv, .diary > .rv, .proc > .rv').forEach(function(el){
       var i=Array.prototype.indexOf.call(el.parentNode.children,el);
       el.style.transitionDelay=((i%4)*0.08)+'s';
     });
@@ -707,6 +746,14 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
       setTimeout(function(){ s.remove(); },900);
     });
   }
+
+  // poster lightbox
+  var lb=document.querySelector('.lightbox'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.ad img').forEach(function(im){
+    im.addEventListener('click',function(){ lbi.src=im.src; lbi.alt=im.alt; lb.classList.add('show'); });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('show'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('show'); });
 
   // copy email
   var btn=document.getElementById('copy');
