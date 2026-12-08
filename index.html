@@ -15,15 +15,16 @@
 @font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
 
 :root{
-  --paper:#F3ECDF;
-  --card:#FFFDF8;
-  --ink:#1A1715;
-  --soft:#3D3530;
+  --night:#1A1512;
+  --cream:#F4EBDD;
+  --card:#F7F1E6;
+  --ink:#1A1512;
+  --muted:#CDBFAE;
+  --yellow:#F2D98B;
   --rose:#F2B8CB;
-  --peach:#E2B84A;
-  --sage:#E2B84A;
-  --sky:#F3ECDF;
-  --red:#C9372C;
+  --sage:#CFE0B8;
+  --sky:#BCD3EE;
+  --red:#D9482F;
   --display:"Melodrama", Georgia, serif;
   --script:"Britney", Georgia, serif;
   --loud:"Tanker", Impact, "Arial Narrow", sans-serif;
@@ -32,183 +33,190 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;position:relative}
-body::before{content:"";position:fixed;inset:0;background:url(tex/paper.jpg) center/cover;opacity:.08;mix-blend-mode:multiply;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:url(tex/paper.jpg) center/cover;opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:50}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
 
-/* soft gradient "bloom" backdrop, the 2027 mood */
-.bloom{background:var(--paper)}
-
-header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
-.logo{font-family:var(--script);font-weight:700;font-size:26px;text-decoration:none}
-.logo span{color:var(--red)}
+/* top bar */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;position:relative;z-index:5}
+.logo{font-family:var(--script);font-weight:700;font-size:28px;text-decoration:none;color:var(--cream)}
+.logo span{color:var(--yellow)}
 .nav{display:flex;gap:18px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.nav a{text-decoration:none}
-@media (max-width:640px){.nav a:not(.cta){display:none}}
-.cta{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px}
+.nav a{text-decoration:none;position:relative}
+.nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:not(.cta):hover::after{transform:scaleX(1)}
+@media (max-width:700px){.nav a:not(.cta){display:none}}
+.cta{background:var(--cream);color:var(--ink);padding:8px 14px;border-radius:999px}
 
-/* cover */
-.cover{padding:36px 0 56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
-@media (max-width:820px){.cover{grid-template-columns:1fr}}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);border:1.5px solid var(--ink)}
-.cover h1{font-family:var(--display);font-weight:600;font-size:clamp(54px,11vw,118px);line-height:.92;margin:18px 0 8px;letter-spacing:-.01em}
-.cover h1 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--red)}
-.cover .name{font-family:var(--loud);font-size:clamp(30px,4.5vw,44px);margin:0;letter-spacing:.02em}
-.cover .role{margin:6px 0 0;color:var(--soft);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.chips li{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card)}
-.chips li:nth-child(3n+1){background:var(--red);color:#fff;border-color:var(--ink)}
-.chips li:nth-child(3n+2){background:var(--yellow)}
-
-/* collage of prints */
-.collage{position:relative;height:clamp(380px,60vw,520px)}
-.print{position:absolute;background:var(--card);padding:10px 10px 36px;box-shadow:0 16px 32px rgba(40,25,15,.2)}
-.print img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.print .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-weight:700;font-size:22px}
-.print .cap{font-size:24px}
-.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(226,184,74,.8)}
-.c1{left:0;top:6%;width:48%;transform:rotate(-6deg)}
-.c2{right:0;top:0;width:46%;transform:rotate(5deg)}
-.c2 .tape{background:rgba(201,55,44,.7)}
-.c3{left:24%;bottom:0;width:46%;transform:rotate(2deg)}
-.c3 .tape{background:rgba(226,184,74,.85)}
-
-/* sections */
-.page{padding:64px 0 8px}
-.num{font-size:14px;color:var(--soft);font-weight:500;margin:0}
-h2{font-family:var(--display);font-weight:600;font-size:clamp(44px,8vw,88px);line-height:.95;margin:6px 0 10px}
-h2 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--red);background:linear-gradient(var(--red),var(--red)) 0 92%/100% 3px no-repeat;padding-bottom:2px}
-.lede{font-size:clamp(18px,2.4vw,22px);color:var(--soft);max-width:44ch;margin:0 0 26px}
-.hand{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--red)}
-
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
-@media (max-width:820px){.about{grid-template-columns:1fr}}
-.about p{margin:0 0 14px;max-width:56ch}
-.facts{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
-.facts h3{font-family:var(--loud);font-weight:400;font-size:32px;margin:0 0 6px;letter-spacing:.02em}
-.facts ul{margin:0;padding:0;list-style:none}
-.facts li{padding:9px 0;border-top:1px dashed #CDBFAA}
-.facts li:first-child{border-top:0}
-
-/* experience */
-.job{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--ink)}
-@media (max-width:640px){.job{grid-template-columns:1fr;gap:4px}}
-.job .when{font-family:var(--loud);font-size:28px;color:var(--red);line-height:1}
-.job h3{font-size:clamp(22px,3vw,28px);margin:0;line-height:1.1}
-.job .where{margin:2px 0 8px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.job p{margin:0;max-width:62ch}
-
-/* tools */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.tool{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px}
-.tool:nth-child(3n+1){background:var(--yellow)}
-.tool:nth-child(3n+2){background:var(--card)}
-.tool h3{font-size:24px;margin:0 0 4px;line-height:1.1}
-.tool p{margin:0;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.15}
-
-/* reels */
-.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;justify-items:center}
-.reel{background:var(--card);padding:12px 12px 14px;box-shadow:0 14px 30px rgba(40,25,15,.18);width:100%;max-width:320px;margin:0}
-.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.reel h3{font-family:var(--hand);font-weight:700;font-size:28px;text-align:center;margin:10px 0 0;line-height:1}
-.reel p{margin:4px 0 0;text-align:center;font-size:14px;color:var(--soft)}
-
-/* swipe tracks */
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:6px 2px 16px}
-.track img{flex:0 0 auto;width:min(74vw,340px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;box-shadow:0 8px 20px rgba(40,25,15,.15)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
-.tags li{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:6px 12px}
-.caption{font-size:14px;color:var(--soft);margin:10px 0 0}
-
-/* diary */
-.diary{columns:3 240px;column-gap:16px}
-.diary figure{margin:0 0 16px;break-inside:avoid;background:var(--card);padding:8px 8px 12px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.diary figure:nth-child(3n){transform:rotate(1.2deg)}
-.diary figure:nth-child(3n+1){transform:rotate(-1deg)}
-.diary img{width:100%}
-.diary figcaption{font-family:var(--hand);font-weight:700;font-size:22px;text-align:center;margin-top:4px}
-
-/* feed */
-.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:820px){.feed{grid-template-columns:repeat(2,1fr)}}
-.feed img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 6px 16px rgba(40,25,15,.15);filter:grayscale(.35) contrast(1.08);transition:filter .3s}
-.feed img:hover{filter:none}
-
-/* drafts */
-.draft{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:18px;margin:0 0 22px}
-.draft h3{font-size:clamp(24px,3vw,30px);margin:0}
-.draft .meta{margin:2px 0 10px;color:var(--soft);font-size:14px}
-
-/* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.step{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:20px}
-.step .n{font-family:var(--loud);font-size:40px;color:var(--red);line-height:1}
-.step h3{font-size:24px;margin:8px 0 4px;line-height:1.1}
-.step p{margin:0 0 8px;color:var(--soft)}
-
-/* create list */
-.create{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 22px;list-style:none}
-.create li{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--card)}
-.pkg{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none}
-
-/* contact */
-.contact-card{background:var(--ink);color:var(--paper);border-radius:28px;padding:34px 26px;text-align:center;margin:72px 0 40px}
-.contact-card h2{color:var(--paper)}
-.contact-card h2 em{color:var(--rose)}
-.contact-card p.sub{margin:0 0 20px;color:#d9cfc2}
-.links{display:grid;gap:10px;max-width:460px;margin:0 auto;text-align:left}
-.links div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px dashed #5a4f45;padding:8px 0}
-.links b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
-.links a{text-decoration:none;word-break:break-all}
-#copy{background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
-footer{text-align:center;color:var(--soft);font-size:14px;padding:0 0 30px}
-
-/* 2027 look: dark warm backdrop, cream rounded cards, big italic words (matches the reference screenshots' mood) */
-:root{--paper:#1E1A17;--card:#F7F1E6;--ink:#F4EBDD;--soft:#D9CDBD;--yellow:#F2D98B;--rose:#F2B8CB;--sage:#CFE0B8;--sky:#BCD3EE;}
-body,.bloom{background:#1E1A17;color:#F4EBDD}
-body::before{opacity:.05}
-.card,.tool,.step,.draft,.item,.facts,.reel,.diary figure,.pill,.chips li,.create li,.tags li{color:#1E1A17}
-.reel h3,.reel p,.diary figcaption,.draft .meta,.step p,.facts li,.job .where,.job p,.tool p{color:#1E1A17}
-.job p,.job .where{color:#D9CDBD}
-.facts h3,.step h3,.tool h3,.draft h3,.job h3,.reel h3{color:#1E1A17}
-.facts li{border-top-color:#CDBFAA}
-.lede,.caption,.num,.about p,footer{color:#D9CDBD}
-h2,.cover h1,.cover .name{color:#F4EBDD}
-h2 em,.cover h1 em{color:var(--yellow);background:none}
-h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-repeat}
-.cover .role{color:#D9CDBD}
-.cover h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.reel,.diary figure,.print,.card,.tool,.step,.draft,.item,.facts{border-radius:18px;overflow:hidden}
-.print{border-radius:14px}
-.track img,.feed img,.diary img{border-radius:12px}
-.tool,.step,.draft,.facts{box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.tool:nth-child(3n+1){background:var(--yellow)}
-.tool:nth-child(3n+2){background:var(--rose)}
-.tool:nth-child(3n){background:var(--sky)}
-.chips li{border-color:#F4EBDD}
+/* hero: dark photo, floating collage, giant type */
+.hero{position:relative;min-height:92vh;display:grid;align-items:center;padding:40px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:-4%;background:url(photo/omni_top.jpg) center/cover;filter:saturate(.7) brightness(.45);transform:scale(1.05);animation:drift 22s ease-in-out infinite alternate}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,21,18,.2),rgba(26,21,18,.95))}
+@keyframes drift{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,2%,0)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,72,47,.6)}50%{box-shadow:0 0 0 7px rgba(217,72,47,0)}}
+.hero h1{font-family:var(--loud);font-weight:400;font-size:clamp(88px,20vw,220px);line-height:.82;margin:18px 0 0;letter-spacing:.01em;color:var(--cream)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 .script{font-family:var(--script);font-weight:700;color:var(--yellow);font-size:.5em;display:block;margin:-.1em 0 0 .3em;transform:rotate(-4deg);text-transform:none;letter-spacing:0}
+.hero .name{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,42px);margin:20px 0 4px}
+.hero .role{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.chips li{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;color:var(--ink)}
 .chips li:nth-child(3n+1){background:var(--rose)}
 .chips li:nth-child(3n+2){background:var(--yellow)}
 .chips li:nth-child(3n){background:var(--sage)}
-.pill{background:#F7F1E6;border-color:#F4EBDD}
-.contact-card{background:#2A2420;color:#F4EBDD;border:2px solid #F4EBDD}
-.contact-card h2,.contact-card h2 em{color:#F4EBDD}
-.contact-card h2 em{color:var(--yellow)}
-.contact-card p.sub,.links div{color:#D9CDBD}
-#copy{background:#F4EBDD;color:#1E1A17}
-.cta{background:#F4EBDD;color:#1E1A17}
-.nav a{color:#F4EBDD}
-.logo{color:#F4EBDD}
-.logo span{color:var(--yellow)}
-.marquee{display:none}
+
+/* floating collage cards */
+.float{position:relative;height:clamp(420px,62vw,580px)}
+.card-photo{position:absolute;margin:0;background:var(--card);padding:10px 10px 34px;box-shadow:0 22px 40px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card-photo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.card-photo .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--ink)}
+.float .card-photo:nth-child(1){left:0;top:6%;width:46%;transform:rotate(-7deg);animation:bob 6s ease-in-out infinite}
+.float .card-photo:nth-child(2){right:4%;top:0;width:44%;transform:rotate(6deg);animation:bob 7s ease-in-out infinite reverse}
+.float .card-photo:nth-child(3){left:26%;bottom:0;width:44%;transform:rotate(2deg);animation:bob 8s ease-in-out infinite}
+.float .card-photo:hover{transform:rotate(0) scale(1.04);z-index:3}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.sticker{position:absolute;right:2%;bottom:6%;width:112px;height:112px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--loud);font-size:17px;line-height:1.05;transform:rotate(-12deg);animation:spin 18s linear infinite;z-index:4}
+@keyframes spin{to{transform:rotate(348deg)}}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--yellow);color:var(--ink);transform:rotate(-1.5deg);margin:10px -10px 0;position:relative;z-index:3}
+.marquee div{display:flex;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:var(--loud);font-size:28px;letter-spacing:.04em;padding:10px 0;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.page{padding:90px 0 10px;position:relative}
+.num{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin:0}
+h2{font-family:var(--loud);font-weight:400;font-size:clamp(64px,14vw,168px);line-height:.85;margin:8px 0 14px;letter-spacing:.005em;text-transform:lowercase;position:relative;z-index:2}
+h2 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--yellow);text-transform:none;display:inline-block;transform:rotate(-5deg) translateY(-.08em);margin-left:.06em}
+.lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:44ch;margin:0 0 28px}
+.hand{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--yellow)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 14px;max-width:56ch;color:var(--cream)}
+.facts{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 22px 40px rgba(0,0,0,.4);transform:rotate(1.5deg)}
+.facts h3{font-family:var(--loud);font-weight:400;font-size:36px;margin:0 0 6px}
+.facts ul{margin:0;padding:0;list-style:none}
+.facts li{padding:9px 0;border-top:1px dashed #C9B9A3}
+.facts li:first-child{border-top:0}
+
+/* experience */
+.jobs{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:170px 1fr;gap:18px;background:var(--card);color:var(--ink);border-radius:20px;padding:22px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.job:nth-child(odd){transform:rotate(-.6deg)}
+.job:nth-child(even){transform:rotate(.6deg) translateX(40px)}
+.job:hover{transform:rotate(0) translateX(0) scale(1.01);box-shadow:0 18px 36px rgba(0,0,0,.4)}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:4px}.job:nth-child(even){transform:none}}
+.job .when{font-family:var(--loud);font-size:30px;color:var(--red);line-height:1}
+.job h3{font-size:clamp(22px,3vw,28px);margin:0;line-height:1.1}
+.job .where{margin:2px 0 8px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5E534A}
+.job p{margin:0;max-width:62ch}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tool{border-radius:20px;padding:20px;color:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tool:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.tool:nth-child(3n+1){background:var(--yellow)}
+.tool:nth-child(3n+2){background:var(--rose)}
+.tool:nth-child(3n){background:var(--sky)}
+.tool h3{font-family:var(--loud);font-weight:400;font-size:30px;margin:0 0 4px;line-height:1}
+.tool p{margin:0;font-family:var(--hand);font-weight:700;font-size:23px;line-height:1.15}
+
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;justify-items:center}
+.reel{background:var(--card);color:var(--ink);padding:12px 12px 14px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.4);width:100%;max-width:320px;margin:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.reel:nth-child(3n+1){transform:rotate(-2deg)}
+.reel:nth-child(3n+2){transform:rotate(1.5deg) translateY(18px)}
+.reel:nth-child(3n){transform:rotate(-1deg)}
+.reel:hover{transform:rotate(0) translateY(-6px)}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px}
+.reel h3{font-family:var(--hand);font-weight:700;font-size:30px;text-align:center;margin:10px 0 0;line-height:1}
+.reel p{margin:4px 0 0;text-align:center;font-size:14px;color:#5E534A}
+
+/* swipe tracks */
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 22px;scrollbar-width:thin;scrollbar-color:var(--yellow) transparent}
+.track img{flex:0 0 auto;width:min(74vw,340px);aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:16px;box-shadow:0 16px 30px rgba(0,0,0,.45);transition:transform .4s}
+.track img:hover{transform:translateY(-6px) rotate(-1deg)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--cream);border-radius:999px;padding:6px 12px}
+.caption{font-size:14px;color:var(--muted);margin:10px 0 0}
+.concept-title{margin-top:90px}
+
+/* feed */
+.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:820px){.feed{grid-template-columns:repeat(2,1fr)}}
+.feed img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;filter:grayscale(.35) contrast(1.08);transition:filter .4s,transform .4s}
+.feed img:nth-child(odd){transform:rotate(-1.5deg)}
+.feed img:nth-child(even){transform:rotate(1.5deg) translateY(16px)}
+.feed img:hover{filter:none;transform:rotate(0) scale(1.04)}
+
+/* drafts */
+.draft{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;margin:0 0 26px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.draft h3{font-family:var(--loud);font-weight:400;font-size:clamp(28px,3.4vw,38px);margin:0;line-height:1}
+.draft .meta{margin:4px 0 12px;color:#5E534A;font-size:14px}
+
+/* diary */
+.diary{columns:3 240px;column-gap:18px}
+.diary figure{margin:0 0 18px;break-inside:avoid;background:var(--card);color:var(--ink);padding:8px 8px 12px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.diary figure:nth-child(3n){transform:rotate(1.4deg)}
+.diary figure:nth-child(3n+1){transform:rotate(-1.1deg)}
+.diary figure:hover{transform:rotate(0) scale(1.02)}
+.diary img{width:100%;border-radius:8px}
+.diary figcaption{font-family:var(--hand);font-weight:700;font-size:22px;text-align:center;margin-top:4px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;transition:transform .4s}
+.step:nth-child(odd){transform:rotate(-1deg)}
+.step:nth-child(even){transform:rotate(1deg) translateY(14px)}
+.step:hover{transform:rotate(0) translateY(-6px)}
+.step .n{font-family:var(--loud);font-size:52px;color:var(--red);line-height:1}
+.step h3{font-family:var(--loud);font-weight:400;font-size:30px;margin:6px 0 4px;line-height:1}
+.step p{margin:0 0 8px;color:#5E534A}
+.step .hand{color:var(--red)}
+
+/* create */
+.create{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0 0 26px;list-style:none}
+.create li{border-radius:999px;padding:10px 18px;font-weight:700;background:var(--card);color:var(--ink);transition:transform .3s}
+.create li:hover{transform:rotate(-3deg) scale(1.06);background:var(--yellow)}
+.pkg{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.pkg:hover{transform:translateY(-4px) rotate(-1deg)}
+
+/* contact */
+.contact-card{position:relative;background:var(--yellow);color:var(--ink);border-radius:34px;padding:50px 26px 40px;text-align:center;margin:100px 0 40px;overflow:hidden;transform:rotate(-.8deg)}
+.contact-card h2{color:var(--ink)}
+.contact-card h2 em{color:var(--red)}
+.contact-card p.sub{margin:0 0 22px;color:#5E534A;font-size:18px}
+.links{display:grid;gap:4px;max-width:480px;margin:0 auto;text-align:left}
+.links div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1.5px dashed #1A1512;padding:9px 2px}
+.links b{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.links a{text-decoration:none;word-break:break-all;font-weight:700}
+#copy{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+
+/* motion preferences */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .ch{opacity:1;transform:none}
+}
 </style>
 </head>
-<body class="bloom">
+<body>
 <div class="wrap">
 
 <header class="top">
@@ -223,35 +231,48 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
   </nav>
 </header>
 
-<section class="cover" id="top" aria-label="Intro">
-  <div>
-    <a class="pill" href="#contact"><i aria-hidden="true"></i>freelance short-form editor · booking now</a>
-    <h1>portfolio <em>2027</em></h1>
-    <p class="name">Soraya Alexander</p>
-    <p class="role">Content creator · Creative strategist · Founder of Booked Feed Studio</p>
-    <ul class="chips">
-      <li>16K+ TikTok audience</li>
-      <li>Hotels &amp; travel</li>
-      <li>Shot on a digicam</li>
-      <li>Remote, NC &amp; FL</li>
-    </ul>
-  </div>
-  <div class="collage" aria-hidden="true">
-    <figure class="print c1"><span class="tape"></span><img src="photo/omni_top.jpg" alt=""></figure>
-    <figure class="print c2"><span class="tape"></span><img src="photo/fountain.jpg" alt=""></figure>
-    <figure class="print c3"><span class="tape"></span><img src="photo/balconies.jpg" alt=""><span class="cap">my travel diary</span></figure>
+</div>
+
+<section class="hero" id="top" aria-label="Intro">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <a class="pill" href="#contact"><i aria-hidden="true"></i>freelance short-form editor · booking now</a>
+      <h1 aria-label="Portfolio 2027"><span class="ch" style="animation-delay:.05s">p</span><span class="ch" style="animation-delay:.12s">o</span><span class="ch" style="animation-delay:.19s">r</span><span class="ch" style="animation-delay:.26s">t</span><span class="ch" style="animation-delay:.33s">f</span><span class="ch" style="animation-delay:.4s">o</span><span class="ch" style="animation-delay:.47s">l</span><span class="ch" style="animation-delay:.54s">i</span><span class="ch" style="animation-delay:.61s">o</span><span class="script ch" style="animation-delay:.8s">2027</span></h1>
+      <p class="name">Soraya Alexander</p>
+      <p class="role">Content creator · Creative strategist · Founder of Booked Feed Studio</p>
+      <ul class="chips">
+        <li>16K+ TikTok audience</li>
+        <li>Hotels &amp; travel</li>
+        <li>Shot on a digicam</li>
+        <li>Remote, NC &amp; FL</li>
+      </ul>
+    </div>
+    <div class="float" aria-hidden="true">
+      <figure class="card-photo"><img src="photo/omni_top.jpg" alt=""></figure>
+      <figure class="card-photo"><img src="photo/fountain.jpg" alt=""></figure>
+      <figure class="card-photo"><img src="photo/balconies.jpg" alt=""><span class="cap">my travel diary</span></figure>
+      <div class="sticker">shot on a digicam</div>
+    </div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div>
+  <span>REELS · FEED DESIGN · PHOTO CONTENT · HOTEL &amp; TRAVEL · UGC · CAMPAIGN CONCEPTS · &nbsp;</span>
+  <span>REELS · FEED DESIGN · PHOTO CONTENT · HOTEL &amp; TRAVEL · UGC · CAMPAIGN CONCEPTS · &nbsp;</span>
+</div></div>
+
+<div class="wrap">
+
 <section class="page about" id="about">
-  <div>
+  <div class="rv">
     <p class="num">[01]</p>
     <h2>hi, i'm <em>soraya</em></h2>
     <p>I make warm, glam, real content for small businesses, hotels and brands: short-form video, feed design, photos and campaign ideas that make people want to book.</p>
     <p>My look is luxury hotels and marble shot like a travel diary, not an ad. Flash at night, soft light in the day, and the little details people remember.</p>
     <p class="hand">in three words: warm, glam, real.</p>
   </div>
-  <div class="facts">
+  <div class="facts rv">
     <h3>quick facts</h3>
     <ul>
       <li>Founder of Booked Feed Studio, a creative studio for small businesses</li>
@@ -265,87 +286,89 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <section class="page" id="experience">
   <p class="num">[02]</p>
-  <h2>experience</h2>
-  <p class="lede">From running a local business's socials to building my own creative studio.</p>
-  <article class="job">
-    <div class="when">2026 – NOW</div>
-    <div>
-      <h3>Founder &amp; creative lead</h3>
-      <p class="where">Booked Feed Studio</p>
-      <p>Short-form video, feed design, photo content, UGC and creative direction for small businesses, hotels and brands, all done remotely.</p>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">2021 – 2025</div>
-    <div>
-      <h3>Social media &amp; admin support</h3>
-      <p class="where">Good Spirits In Home Care Services</p>
-      <p>Ran the company's social media and made its flyers, alongside timesheets and day-to-day admin.</p>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">ONGOING</div>
-    <div>
-      <h3>Content creator</h3>
-      <p class="where">TikTok, 16,000+ audience</p>
-      <p>Grew my own audience with short-form video, learning what makes people stop, watch and save.</p>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">2021</div>
-    <div>
-      <h3>Customer service</h3>
-      <p class="where">Harris Teeter</p>
-      <p>Retail and customer service, where I learned how real customers think and talk.</p>
-    </div>
-  </article>
+  <h2 class="rv">experience <em>log</em></h2>
+  <p class="lede rv">From running a local business's socials to building my own creative studio.</p>
+  <div class="jobs">
+    <article class="job rv">
+      <div class="when">2026 – NOW</div>
+      <div>
+        <h3>Founder &amp; creative lead</h3>
+        <p class="where">Booked Feed Studio</p>
+        <p>Short-form video, feed design, photo content, UGC and creative direction for small businesses, hotels and brands, all done remotely.</p>
+      </div>
+    </article>
+    <article class="job rv">
+      <div class="when">2021 – 2025</div>
+      <div>
+        <h3>Social media &amp; admin support</h3>
+        <p class="where">Good Spirits In Home Care Services</p>
+        <p>Ran the company's social media and made its flyers, alongside timesheets and day-to-day admin.</p>
+      </div>
+    </article>
+    <article class="job rv">
+      <div class="when">ONGOING</div>
+      <div>
+        <h3>Content creator</h3>
+        <p class="where">TikTok, 16,000+ audience</p>
+        <p>Grew my own audience with short-form video, learning what makes people stop, watch and save.</p>
+      </div>
+    </article>
+    <article class="job rv">
+      <div class="when">2021</div>
+      <div>
+        <h3>Customer service</h3>
+        <p class="where">Harris Teeter</p>
+        <p>Retail and customer service, where I learned how real customers think and talk.</p>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="page" id="tools">
   <p class="num">[03]</p>
-  <h2>what's in <em>my bag?</em></h2>
-  <p class="lede">Everything I make, I make from my phone and my iPad. No studio needed.</p>
+  <h2 class="rv">what's in <em>my bag?</em></h2>
+  <p class="lede rv">Everything I make, I make from my phone and my iPad. No studio needed.</p>
   <div class="tools">
-    <div class="tool"><h3>Canon PowerShot</h3><p>for the flash-at-night digicam look</p></div>
-    <div class="tool"><h3>iPhone</h3><p>for crisp video and quick reels on the go</p></div>
-    <div class="tool"><h3>CapCut</h3><p>cuts, pacing, captions and sound</p></div>
-    <div class="tool"><h3>Canva</h3><p>feeds, carousels, flyers and mockups</p></div>
-    <div class="tool"><h3>iPad</h3><p>planning, moodboards and edits anywhere</p></div>
-    <div class="tool"><h3>A good eye</h3><p>knowing what to leave out</p></div>
+    <div class="tool rv"><h3>Canon PowerShot</h3><p>for the flash-at-night digicam look</p></div>
+    <div class="tool rv"><h3>iPhone</h3><p>for crisp video and quick reels on the go</p></div>
+    <div class="tool rv"><h3>CapCut</h3><p>cuts, pacing, captions and sound</p></div>
+    <div class="tool rv"><h3>Canva</h3><p>feeds, carousels, flyers and mockups</p></div>
+    <div class="tool rv"><h3>iPad</h3><p>planning, moodboards and edits anywhere</p></div>
+    <div class="tool rv"><h3>A good eye</h3><p>knowing what to leave out</p></div>
   </div>
 </section>
 
 <section class="page" id="work">
   <p class="num">[04]</p>
-  <h2>watch <em>my work</em></h2>
-  <p class="lede">Filmed, edited and animated by me. Pick one and press play.</p>
+  <h2 class="rv">watch <em>my work</em></h2>
+  <p class="lede rv">Filmed, edited and animated by me. Pick one and press play.</p>
   <div class="reels">
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/showreel.mp4" poster="img/poster_showreel.jpg" controls playsinline muted preload="metadata"></video>
       <h3>the showreel</h3>
       <p>Clips, digicam photos and design work, cut fast.</p>
     </figure>
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/hotel_reel.mp4" poster="img/poster_hotel.jpg" controls playsinline muted preload="metadata"></video>
       <h3>hotel &amp; travel reel</h3>
       <p>Lobbies, rooms, dining and nights on the water.</p>
     </figure>
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/surprise_ad.mp4" poster="img/poster_ad.jpg" controls playsinline muted preload="metadata"></video>
       <h3>the ad you didn't see coming</h3>
       <p>A travel diary that turns out to be a hotel ad. Concept for Maison Lune.</p>
     </figure>
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/cala_reel.mp4" poster="img/poster_cala.jpg" controls playsinline muted preload="metadata"></video>
       <h3>CALA campaign reel</h3>
       <p>A concept perfume campaign, slide by slide.</p>
     </figure>
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/dream_reel.mp4" poster="img/poster_dream.jpg" controls playsinline muted preload="metadata"></video>
       <h3>faceless vibe reel</h3>
       <p>My own travel clips with an on-screen story.</p>
     </figure>
-    <figure class="reel">
+    <figure class="reel rv">
       <video src="video/solo_reel.mp4" poster="img/poster_solo.jpg" controls playsinline muted preload="metadata"></video>
       <h3>solo travel reel</h3>
       <p>Why I travel solo, told through views I filmed myself.</p>
@@ -355,9 +378,9 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <section class="page" id="concepts">
   <p class="num">[05]</p>
-  <h2>concept: <em>CALA</em></h2>
-  <p class="lede">Concept project: a summer perfume campaign, built from zero.</p>
-  <ul class="tags"><li>Creative direction</li><li>Campaign concept</li><li>Art direction</li><li>Launch strategy</li></ul>
+  <h2 class="rv">concept: <em>CALA</em></h2>
+  <p class="lede rv">Concept project: a summer perfume campaign, built from zero.</p>
+  <ul class="tags rv"><li>Creative direction</li><li>Campaign concept</li><li>Art direction</li><li>Launch strategy</li></ul>
   <div class="track" tabindex="0" aria-label="CALA concept slides, swipe to see more">
     <img src="cala/01.jpg" alt="CALA campaign cover: every summer has a cove">
     <img src="cala/02.jpg" alt="The concept: the hidden cove">
@@ -370,9 +393,9 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
   </div>
   <p class="caption">Product images are AI concept visuals. Concept, art direction and layouts by me.</p>
 
-  <h2 style="margin-top:56px">concept: <em>Maison Lune</em></h2>
-  <p class="lede">Concept project: a full Instagram feed for a made-up boutique hotel.</p>
-  <ul class="tags"><li>Feed design</li><li>Content plan</li><li>Hotel marketing</li><li>Photography</li></ul>
+  <h2 class="concept-title rv">concept: <em>Maison Lune</em></h2>
+  <p class="lede rv">Concept project: a full Instagram feed for a made-up boutique hotel.</p>
+  <ul class="tags rv"><li>Feed design</li><li>Content plan</li><li>Hotel marketing</li><li>Photography</li></ul>
   <div class="track" tabindex="0" aria-label="Maison Lune concept slides, swipe to see more">
     <img src="lune/01.jpg" alt="Let's design a feed: boutique hotel edition cover">
     <img src="lune/02.jpg" alt="Maison Lune Instagram profile mockup with a 9-post grid">
@@ -386,8 +409,8 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <section class="page" id="feed">
   <p class="num">[06]</p>
-  <h2>feed <em>design</em></h2>
-  <p class="lede">Carousels and posts I designed for Booked Feed Studio.</p>
+  <h2 class="rv">feed <em>design</em></h2>
+  <p class="lede rv">Carousels and posts I designed for Booked Feed Studio.</p>
   <div class="feed">
     <img src="work/muted_7.jpg" alt="Nice to meet you carousel cover" loading="lazy">
     <img src="work/rb_1.jpg" alt="Red poster: post like you're already booked" loading="lazy">
@@ -402,10 +425,10 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <section class="page" id="drafts">
   <p class="num">[07]</p>
-  <h2>in the <em>drafts</em></h2>
-  <p class="lede">Booked Feed Studio carousels I designed and lined up to post next. Swipe through each one.</p>
+  <h2 class="rv">in the <em>drafts</em></h2>
+  <p class="lede rv">Booked Feed Studio carousels I designed and lined up to post next. Swipe through each one.</p>
 
-  <div class="draft">
+  <div class="draft rv">
     <h3>a night in savannah</h3>
     <p class="meta">9 slides · hotel content from my own stay</p>
     <div class="track" tabindex="0" aria-label="a night in savannah slides">
@@ -421,7 +444,7 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
     </div>
   </div>
 
-  <div class="draft">
+  <div class="draft rv">
     <h3>i'm 20 &amp; building my own studio</h3>
     <p class="meta">8 slides · my story, from my phone</p>
     <div class="track" tabindex="0" aria-label="i'm 20 and building my own studio slides">
@@ -436,7 +459,7 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
     </div>
   </div>
 
-  <div class="draft">
+  <div class="draft rv">
     <h3>5 posts every hotel should make</h3>
     <p class="meta">7 slides · tips for hotels</p>
     <div class="track" tabindex="0" aria-label="5 posts every hotel should make slides">
@@ -450,7 +473,7 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
     </div>
   </div>
 
-  <div class="draft">
+  <div class="draft rv">
     <h3>brand fonts, pt. 2</h3>
     <p class="meta">7 slides · free fonts worth saving</p>
     <div class="track" tabindex="0" aria-label="brand fonts pt. 2 slides">
@@ -467,35 +490,35 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <section class="page" id="diary">
   <p class="num">[08]</p>
-  <h2>photo <em>diary</em></h2>
-  <p class="lede">Real places, really there. Shot on my digicam and phone.</p>
+  <h2 class="rv">photo <em>diary</em></h2>
+  <p class="lede rv">Real places, really there. Shot on my digicam and phone.</p>
   <div class="diary">
-    <figure><img src="photo/skyliner.jpg" alt="Gondolas gliding over palm trees on a sunny day"><figcaption>over the palms</figcaption></figure>
-    <figure><img src="photo/sav_fountain.jpg" alt="Round fountain print over a hotel bed in Savannah"><figcaption>savannah, framed</figcaption></figure>
-    <figure><img src="photo/sav_bluewall.jpg" alt="Blue stone wall with gold veins"><figcaption>blue stone</figcaption></figure>
-    <figure><img src="photo/sav_shower.jpg" alt="Green tile bathroom with a lit mirror"><figcaption>green on green</figcaption></figure>
-    <figure><img src="photo/sav_palm2.jpg" alt="Palms lit at night outside a hotel"><figcaption>the arrival, savannah</figcaption></figure>
-    <figure><img src="photo/sav_chevron.jpg" alt="Marble and chevron tile floor"><figcaption>look down</figcaption></figure>
-    <figure><img src="photo/sav_closet2.jpg" alt="Teal crackle closet wall with hangers"><figcaption>even the closet</figcaption></figure>
-    <figure><img src="photo/onyx.jpg" alt="Glowing onyx wall in a hotel"><figcaption>warm light, always</figcaption></figure>
-    <figure><img src="photo/boat.jpg" alt="Boat with string lights at a dock at night"><figcaption>after dark</figcaption></figure>
-    <figure><img src="photo/robes.jpg" alt="Hotel robes on marble"><figcaption>the details</figcaption></figure>
-    <figure><img src="photo/c_staircase.jpg" alt="Spiral staircase in a hotel lobby"><figcaption>the arrival</figcaption></figure>
-    <figure><img src="photo/signs.jpg" alt="Signpost with string lights at night"><figcaption>which way?</figcaption></figure>
-    <figure><img src="photo/canal.jpg" alt="Water at dusk under a pink sky"><figcaption>dusk on the water</figcaption></figure>
-    <figure><img src="photo/flowers.jpg" alt="Flowers lit by flash at night"><figcaption>flash on</figcaption></figure>
-    <figure><img src="photo/lamp.jpg" alt="Hotel lamp by the balcony window"><figcaption>the room</figcaption></figure>
-    <figure><img src="photo/neon.jpg" alt="City lights at night"><figcaption>city lights</figcaption></figure>
-    <figure><img src="photo/bathroom.jpg" alt="Marble hotel bathroom with a lit mirror"><figcaption>marble everything</figcaption></figure>
-    <figure><img src="photo/c_palms.jpg" alt="Palm trees at sunset"><figcaption>palms at dusk</figcaption></figure>
-    <figure><img src="photo/lobby.jpg" alt="Hotel lobby at night"><figcaption>the lobby</figcaption></figure>
+    <figure class="rv"><img src="photo/skyliner.jpg" alt="Gondolas gliding over palm trees on a sunny day"><figcaption>over the palms</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_fountain.jpg" alt="Round fountain print over a hotel bed in Savannah"><figcaption>savannah, framed</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_bluewall.jpg" alt="Blue stone wall with gold veins"><figcaption>blue stone</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_shower.jpg" alt="Green tile bathroom with a lit mirror"><figcaption>green on green</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_palm2.jpg" alt="Palms lit at night outside a hotel"><figcaption>the arrival, savannah</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_chevron.jpg" alt="Marble and chevron tile floor"><figcaption>look down</figcaption></figure>
+    <figure class="rv"><img src="photo/sav_closet2.jpg" alt="Teal crackle closet wall with hangers"><figcaption>even the closet</figcaption></figure>
+    <figure class="rv"><img src="photo/onyx.jpg" alt="Glowing onyx wall in a hotel"><figcaption>warm light, always</figcaption></figure>
+    <figure class="rv"><img src="photo/boat.jpg" alt="Boat with string lights at a dock at night"><figcaption>after dark</figcaption></figure>
+    <figure class="rv"><img src="photo/robes.jpg" alt="Hotel robes on marble"><figcaption>the details</figcaption></figure>
+    <figure class="rv"><img src="photo/c_staircase.jpg" alt="Spiral staircase in a hotel lobby"><figcaption>the arrival</figcaption></figure>
+    <figure class="rv"><img src="photo/signs.jpg" alt="Signpost with string lights at night"><figcaption>which way?</figcaption></figure>
+    <figure class="rv"><img src="photo/canal.jpg" alt="Water at dusk under a pink sky"><figcaption>dusk on the water</figcaption></figure>
+    <figure class="rv"><img src="photo/flowers.jpg" alt="Flowers lit by flash at night"><figcaption>flash on</figcaption></figure>
+    <figure class="rv"><img src="photo/lamp.jpg" alt="Hotel lamp by the balcony window"><figcaption>the room</figcaption></figure>
+    <figure class="rv"><img src="photo/neon.jpg" alt="City lights at night"><figcaption>city lights</figcaption></figure>
+    <figure class="rv"><img src="photo/bathroom.jpg" alt="Marble hotel bathroom with a lit mirror"><figcaption>marble everything</figcaption></figure>
+    <figure class="rv"><img src="photo/c_palms.jpg" alt="Palm trees at sunset"><figcaption>palms at dusk</figcaption></figure>
+    <figure class="rv"><img src="photo/lobby.jpg" alt="Hotel lobby at night"><figcaption>the lobby</figcaption></figure>
   </div>
 </section>
 
 <section class="page" id="create">
   <p class="num">[09]</p>
-  <h2>what i <em>create</em></h2>
-  <ul class="create">
+  <h2 class="rv">what i <em>create</em></h2>
+  <ul class="create rv">
     <li>Reels &amp; TikToks</li>
     <li>Feed design &amp; planning</li>
     <li>Photo content</li>
@@ -504,25 +527,25 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
     <li>Campaign concepts</li>
     <li>Captions &amp; hooks</li>
   </ul>
-  <a class="pkg" href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">see packages &amp; prices &rarr;</a>
+  <a class="pkg rv" href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG">see packages &amp; prices &rarr;</a>
 </section>
 
 <section class="page" id="process">
   <p class="num">[10]</p>
-  <h2>how i <em>work</em></h2>
-  <p class="lede">Simple, remote and easy on your schedule.</p>
+  <h2 class="rv">how i <em>work</em></h2>
+  <p class="lede rv">Simple, remote and easy on your schedule.</p>
   <div class="steps">
-    <div class="step"><span class="n">01</span><h3>Free mini audit</h3><p>I look at your page and send 3 quick fixes you can use right away.</p><span class="hand">no strings</span></div>
-    <div class="step"><span class="n">02</span><h3>Plan &amp; moodboard</h3><p>We pick your look, your colors and the posts that will bring in bookings.</p><span class="hand">your vibe, on paper</span></div>
-    <div class="step"><span class="n">03</span><h3>Create</h3><p>I shoot, edit and design your reels, photos and posts. No filming day needed from you.</p><span class="hand">real, not AI</span></div>
-    <div class="step"><span class="n">04</span><h3>Post &amp; get booked</h3><p>You get ready-to-post content with captions and hooks, or I post it for you.</p><span class="hand">then we repeat</span></div>
+    <div class="step rv"><span class="n">01</span><h3>Free mini audit</h3><p>I look at your page and send 3 quick fixes you can use right away.</p><span class="hand">no strings</span></div>
+    <div class="step rv"><span class="n">02</span><h3>Plan &amp; moodboard</h3><p>We pick your look, your colors and the posts that will bring in bookings.</p><span class="hand">your vibe, on paper</span></div>
+    <div class="step rv"><span class="n">03</span><h3>Create</h3><p>I shoot, edit and design your reels, photos and posts. No filming day needed from you.</p><span class="hand">real, not AI</span></div>
+    <div class="step rv"><span class="n">04</span><h3>Post &amp; get booked</h3><p>You get ready-to-post content with captions and hooks, or I post it for you.</p><span class="hand">then we repeat</span></div>
   </div>
 </section>
 
 <section class="contact-card" id="contact">
-  <h2>thank <em>you</em></h2>
-  <p class="sub">let's make something people want to book</p>
-  <div class="links">
+  <h2 class="rv">thank <em>you</em></h2>
+  <p class="sub rv">let's make something people want to book</p>
+  <div class="links rv">
     <div><b>Email</b><span><a href="mailto:Sorayaskyes@gmail.com">Sorayaskyes@gmail.com</a> <button type="button" id="copy">Copy</button></span></div>
     <div><b>Instagram</b><a href="https://www.instagram.com/bookedfeedstudios">@bookedfeedstudios</a></div>
     <div><b>TikTok</b><a href="https://www.tiktok.com/@bookedfeedstudios">@bookedfeedstudios</a></div>
@@ -535,6 +558,15 @@ h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-
 
 <script>
 (function(){
+  var items=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
   var btn=document.getElementById('copy');
   btn.addEventListener('click',function(){
     try{navigator.clipboard.writeText('Sorayaskyes@gmail.com').then(function(){btn.textContent='Copied';},function(){btn.textContent='Email above';});}
