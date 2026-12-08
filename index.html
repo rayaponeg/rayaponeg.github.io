@@ -168,6 +168,44 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:700;color:var(--re
 .links a{text-decoration:none;word-break:break-all}
 #copy{background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 0 30px}
+
+/* 2027 look: dark warm backdrop, cream rounded cards, big italic words (matches the reference screenshots' mood) */
+:root{--paper:#1E1A17;--card:#F7F1E6;--ink:#F4EBDD;--soft:#D9CDBD;--yellow:#F2D98B;--rose:#F2B8CB;--sage:#CFE0B8;--sky:#BCD3EE;}
+body,.bloom{background:#1E1A17;color:#F4EBDD}
+body::before{opacity:.05}
+.card,.tool,.step,.draft,.item,.facts,.reel,.diary figure,.pill,.chips li,.create li,.tags li{color:#1E1A17}
+.reel h3,.reel p,.diary figcaption,.draft .meta,.step p,.facts li,.job .where,.job p,.tool p{color:#1E1A17}
+.job p,.job .where{color:#D9CDBD}
+.facts h3,.step h3,.tool h3,.draft h3,.job h3,.reel h3{color:#1E1A17}
+.facts li{border-top-color:#CDBFAA}
+.lede,.caption,.num,.about p,footer{color:#D9CDBD}
+h2,.cover h1,.cover .name{color:#F4EBDD}
+h2 em,.cover h1 em{color:var(--yellow);background:none}
+h2 em{background:linear-gradient(var(--yellow),var(--yellow)) 0 92%/100% 3px no-repeat}
+.cover .role{color:#D9CDBD}
+.cover h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.reel,.diary figure,.print,.card,.tool,.step,.draft,.item,.facts{border-radius:18px;overflow:hidden}
+.print{border-radius:14px}
+.track img,.feed img,.diary img{border-radius:12px}
+.tool,.step,.draft,.facts{box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tool:nth-child(3n+1){background:var(--yellow)}
+.tool:nth-child(3n+2){background:var(--rose)}
+.tool:nth-child(3n){background:var(--sky)}
+.chips li{border-color:#F4EBDD}
+.chips li:nth-child(3n+1){background:var(--rose)}
+.chips li:nth-child(3n+2){background:var(--yellow)}
+.chips li:nth-child(3n){background:var(--sage)}
+.pill{background:#F7F1E6;border-color:#F4EBDD}
+.contact-card{background:#2A2420;color:#F4EBDD;border:2px solid #F4EBDD}
+.contact-card h2,.contact-card h2 em{color:#F4EBDD}
+.contact-card h2 em{color:var(--yellow)}
+.contact-card p.sub,.links div{color:#D9CDBD}
+#copy{background:#F4EBDD;color:#1E1A17}
+.cta{background:#F4EBDD;color:#1E1A17}
+.nav a{color:#F4EBDD}
+.logo{color:#F4EBDD}
+.logo span{color:var(--yellow)}
+.marquee{display:none}
 </style>
 </head>
 <body class="bloom">
@@ -454,20 +492,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 0 30px}
   </div>
 </section>
 
-<section class="page" id="trends">
-  <p class="num">[09]</p>
-  <h2>2027 <em>notes</em></h2>
-  <p class="lede">What I'm designing with this year, in my own words.</p>
-  <div class="tools">
-    <div class="tool"><h3>half-tone</h3><p>grainy, printed photos on purpose</p></div>
-    <div class="tool"><h3>collage</h3><p>tape, clips and paper that feel handmade</p></div>
-    <div class="tool"><h3>gradients</h3><p>soft color that glows, never shouts</p></div>
-    <div class="tool"><h3>tactile</h3><p>paper, grain and marble you can almost touch</p></div>
-  </div>
-</section>
-
 <section class="page" id="create">
-  <p class="num">[10]</p>
+  <p class="num">[09]</p>
   <h2>what i <em>create</em></h2>
   <ul class="create">
     <li>Reels &amp; TikToks</li>
@@ -482,7 +508,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 0 30px}
 </section>
 
 <section class="page" id="process">
-  <p class="num">[11]</p>
+  <p class="num">[10]</p>
   <h2>how i <em>work</em></h2>
   <p class="lede">Simple, remote and easy on your schedule.</p>
   <div class="steps">
