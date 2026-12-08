@@ -13,6 +13,9 @@
 @font-face{font-family:"Satoshi";src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Satoshi";src:url(fonts/satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"DM Serif";src:url(fonts/dmserif-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif";src:url(fonts/dmserif-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Handwrite";src:url(fonts/handwrite-400.woff2) format("woff2");font-display:swap}
 
 :root{
   --paper:#F5F2EC;
@@ -207,8 +210,13 @@ sup{font-family:var(--body);font-size:.42em;font-weight:500;vertical-align:.9em;
 .ad:nth-child(4n){transform:rotate(1.8deg) translateY(18px)}
 .ad:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
 .ad img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 16px 34px rgba(20,18,16,.22)}
-.ad figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.ad figcaption span:last-child{color:var(--pink)}
+.ad figcaption{margin-top:12px;font-family:"Handwrite",cursive;font-size:21px;line-height:1.15;color:var(--ink);transform:rotate(-2deg);transform-origin:left}
+.ad:nth-child(even) figcaption{transform:rotate(1.5deg)}
+.ad figcaption span{display:block}
+.ad figcaption span:last-child{color:var(--pink);font-size:.85em}
+#ads .ads-title{font-family:"DM Serif",Georgia,serif;font-weight:400;font-size:clamp(56px,10vw,132px);line-height:.92;letter-spacing:-.035em;margin:0 0 14px}
+#ads .ads-title em{font-style:italic;color:var(--pink)}
+#ads .ads-note{font-family:"Handwrite",cursive;font-size:22px;line-height:1.3;color:var(--ink);margin:34px 0 0;max-width:46ch;transform:rotate(-1deg)}
 .lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.88);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .lightbox.show{display:flex}
 .lightbox img{max-height:92vh;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -496,7 +504,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
   <!-- concept ads -->
   <section class="sec" id="ads">
     <p class="label">[03] concept ads</p>
-    <h2 class="h-ed rv">concept <span class="scr">ads</span></h2>
+    <h2 class="ads-title rv">Concept <em>Ads</em></h2>
     <p class="lede rv">Eight posters for eight made-up brands. Each one plays with a different 2027 poster trend. Tap one to see it big.</p>
     <div class="ads">
       <figure class="ad rv"><img src="ads/plush_hour.jpg" alt="Plush Hour concept poster" loading="lazy"><figcaption><span>Plush Hour</span><span>faux fur</span></figcaption></figure>
@@ -508,7 +516,7 @@ footer{background:var(--pink);color:var(--white);text-align:center;font-size:12p
       <figure class="ad rv"><img src="ads/hydrangea_hotline.jpg" alt="Hydrangea Hotline concept poster" loading="lazy"><figcaption><span>Hydrangea Hotline</span><span>florist</span></figcaption></figure>
       <figure class="ad rv"><img src="ads/after_dark_pops.jpg" alt="After Dark Pops concept poster" loading="lazy"><figcaption><span>After Dark Pops</span><span>ice pops</span></figcaption></figure>
     </div>
-    <p class="note">Not real brands. Models are AI-generated. Concepts, layouts, type and art direction by me.</p>
+    <p class="ads-note">not real brands · models are AI-generated · concepts, layouts, type &amp; art direction by me</p>
   </section>
 
   <!-- feed design -->
