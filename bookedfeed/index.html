@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booked Feed Studio · TikToks and Reels for small businesses</title>
+<meta name="description" content="Booked Feed Studio makes TikToks and Instagram Reels for beauty, wellness, food and travel businesses. Start with a free mini audit.">
+<meta property="og:title" content="Booked Feed Studio">
+<meta property="og:description" content="TikToks and Reels for beauty, wellness, food and travel spots. Start with a free mini audit.">
+<meta property="og:image" content="https://rayaponeg.github.io/bookedfeed/img/audit_cover.jpg">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif";src:url(fonts/dmserif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif";font-style:italic;src:url(fonts/dmserif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Script;src:url(fonts/pinyon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/spacemono-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sans;font-weight:100 1000;src:url(fonts/dmsans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barcode;src:url(fonts/barcode.woff2) format("woff2");font-display:swap}
+
+:root{
+  --red:#8e2a22; --red-l:#b44a3e; --red-d:#5c1611;
+  --cream:#f3eada; --cream-d:#e7dcc7; --paper:#fbf6ec;
+  --ink:#1c1816; --blue:#2248c4; --yellow:#e9c96a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Sans,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+.mono{font-family:Mono,monospace;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tex{position:relative}
+.tex::after{content:"";position:absolute;inset:0;background:url(img/paper.jpg) center/cover;mix-blend-mode:soft-light;opacity:.85;pointer-events:none}
+.tex > *{position:relative;z-index:1}
+
+/* top */
+header.top{position:sticky;top:0;z-index:20;background:var(--red);color:var(--cream);border-bottom:1.5px solid rgba(243,234,218,.35)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:14px}
+.logo{text-decoration:none;font-family:"DM Serif";font-size:22px;line-height:1;white-space:nowrap}
+.logo i{font-family:Script;font-style:normal;font-size:30px;margin-left:2px}
+nav.links{display:flex;align-items:center;gap:20px}
+nav.links a{text-decoration:none}
+nav.links a.mono{font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-family:Mono,monospace;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.cream{background:var(--cream);color:var(--red)}
+.btn.red{background:var(--red);color:var(--cream)}
+.btn.line{border:2px solid currentColor}
+header .btn{min-height:38px;padding:0 16px;font-size:11px}
+@media (max-width:760px){nav.links a.mono{display:none}}
+
+/* hero */
+.hero{background:var(--red);color:var(--cream);padding:34px 0 70px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:30px;align-items:center}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}}
+.kicker{display:flex;justify-content:space-between;border-bottom:1.5px solid rgba(243,234,218,.6);padding-bottom:10px;margin-bottom:6px}
+.kicker em{font-family:"DM Serif";font-style:italic;font-size:18px;text-transform:none;letter-spacing:0;font-weight:400}
+.big{position:relative;margin:0}
+.big .emb{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(108px,23vw,250px);line-height:.88;color:#a3352b;letter-spacing:-.005em;
+  text-shadow:-3px -3px 0 #d06a5c,5px 5px 0 #4a0f0b,9px 12px 16px rgba(30,4,2,.5);padding-top:.3em}
+.big .get{position:absolute;left:.05em;top:0;font-family:Script;font-weight:400;font-size:clamp(70px,13vw,140px);line-height:1;color:var(--cream);transform:rotate(-9deg);text-shadow:3px 5px 8px rgba(40,6,4,.55)}
+.hero .lede{font-family:"DM Serif";font-size:clamp(24px,3.2vw,34px);line-height:1.12;margin:18px 0 22px;max-width:19em}
+.hero .lede i{font-family:Script;font-style:normal;font-size:1.3em;line-height:.5}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.chips li{border:1.5px solid rgba(243,234,218,.7);border-radius:999px;padding:5px 12px}
+
+/* receipt */
+.rwrap{filter:drop-shadow(10px 16px 14px rgba(40,6,4,.45));justify-self:center;max-width:340px;width:100%;transform:rotate(-3deg);position:relative;margin-top:10px}
+.receipt{background:var(--cream);color:var(--ink);font-family:Mono,monospace;font-weight:700;font-size:12.5px;line-height:1.75;padding:30px 24px 34px;
+  clip-path:polygon(0 0,100% 0,100% 100%,96% calc(100% - 9px),92% 100%,88% calc(100% - 9px),84% 100%,80% calc(100% - 9px),76% 100%,72% calc(100% - 9px),68% 100%,64% calc(100% - 9px),60% 100%,56% calc(100% - 9px),52% 100%,48% calc(100% - 9px),44% 100%,40% calc(100% - 9px),36% 100%,32% calc(100% - 9px),28% 100%,24% calc(100% - 9px),20% 100%,16% calc(100% - 9px),12% 100%,8% calc(100% - 9px),4% 100%,0 calc(100% - 9px))}
+.tape{position:absolute;background:rgba(34,72,196,.86);height:28px;width:116px;top:-12px;left:50%;margin-left:-58px;transform:rotate(4deg);z-index:2}
+.receipt .head{text-align:center;font-family:"DM Serif";font-weight:400;font-size:22px;letter-spacing:0;line-height:1.1;margin-bottom:6px}
+.receipt .row{display:flex;justify-content:space-between;gap:10px}
+.receipt .dash{border-top:1.5px dashed var(--ink);margin:10px 0}
+.receipt .tot{font-size:15px}
+.receipt .bc{font-family:Barcode;font-weight:400;font-size:44px;line-height:1;text-align:center;margin-top:8px}
+.receipt .ty{font-family:"DM Serif";font-style:italic;font-weight:400;font-size:15px;text-align:center;letter-spacing:0}
+
+/* marquee */
+.mwrap{overflow:hidden;padding:22px 0;margin:-40px 0 -22px;position:relative;z-index:3}
+.marquee{background:var(--blue);color:var(--cream);overflow:hidden;transform:rotate(-1.2deg);margin:0 -10px;position:relative;box-shadow:0 8px 18px rgba(28,24,22,.2)}
+.marquee div{display:flex;width:max-content;animation:slide 30s linear infinite}
+.marquee span{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.06em;padding:9px 0;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:90px 0 20px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.mast em{font-family:"DM Serif";font-style:italic;font-weight:400;font-size:18px;text-transform:none;letter-spacing:0;text-align:right}
+h2{font-family:"DM Serif";font-weight:400;font-size:clamp(46px,8vw,78px);line-height:.98;letter-spacing:-.01em;margin:0 0 14px}
+h2 em{color:var(--red)}
+h2 i{font-family:Script;font-style:normal;color:var(--red);font-size:1.2em;line-height:.5}
+.lede2{font-size:clamp(17px,2.2vw,20px);max-width:40em;margin:0 0 30px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--paper);border:1.5px solid var(--ink);padding:22px;box-shadow:6px 6px 0 var(--red)}
+.card .n{font-family:Anton,Impact,sans-serif;font-size:54px;line-height:.9;color:var(--red)}
+.card h3{font-family:"DM Serif";font-weight:400;font-size:27px;line-height:1.05;margin:10px 0 8px}
+.card p{margin:0;font-size:15.5px}
+
+/* audit */
+.audit{background:var(--ink);color:var(--cream);margin-top:90px;padding:80px 0 90px}
+.audit .mast{border-color:rgba(243,234,218,.5)}
+.audit h2 em,.audit h2 i{color:var(--yellow)}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:8px 0 34px}
+.pages figure{margin:0;background:#fff;padding:7px;box-shadow:0 18px 34px rgba(0,0,0,.5);position:relative;transition:transform .4s}
+.pages figure:nth-child(1){transform:rotate(-3deg)}
+.pages figure:nth-child(2){transform:rotate(2deg) translateY(16px)}
+.pages figure:nth-child(3){transform:rotate(-1deg)}
+.pages figure:hover{transform:rotate(0) translateY(-6px)}
+.pages figure .tape{width:84px;height:22px;margin-left:-42px;top:-11px}
+.pages figcaption{position:absolute;left:0;right:0;bottom:-34px;text-align:center}
+@media (max-width:760px){
+  .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 40px;gap:16px}
+  .pages figure{flex:0 0 76%;scroll-snap-align:center}
+}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1.5px solid rgba(243,234,218,.5);border-bottom:1.5px solid rgba(243,234,218,.5);margin:40px 0 30px}
+.gets div{padding:16px 16px 16px 0}
+.gets b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--yellow)}
+.gets span{font-size:15px}
+.note{font-size:13px;opacity:.75;margin:14px 0 0}
+
+/* work */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:760px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}.reels figure{flex:0 0 72%;scroll-snap-align:center}}
+.reels figure{margin:0;background:var(--paper);border:1.5px solid var(--ink);padding:10px 10px 14px}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.reels figcaption{margin-top:10px}
+.reels h3{font-family:"DM Serif";font-weight:400;font-size:22px;margin:0;line-height:1.1}
+.reels p{margin:2px 0 0;font-size:14px}
+.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+@media (max-width:760px){.feed{grid-template-columns:repeat(2,1fr)}}
+.feed img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 10px 22px rgba(28,24,22,.25)}
+.feed img:nth-child(odd){transform:rotate(-1.5deg)}
+.feed img:nth-child(even){transform:rotate(1.5deg) translateY(10px)}
+.caption{font-size:14px;margin:22px 0 0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.step{padding:20px 18px 22px 0;border-bottom:1.5px dashed rgba(28,24,22,.45)}
+.step .mono{color:var(--blue)}
+.step h3{font-family:"DM Serif";font-weight:400;font-size:26px;line-height:1.1;margin:6px 0 6px}
+.step p{margin:0;font-size:15.5px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:center}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.polaroid{background:#fff;padding:10px 10px 44px;box-shadow:0 16px 30px rgba(28,24,22,.3);transform:rotate(-3deg);max-width:340px;position:relative}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.polaroid span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:Script;font-size:30px;color:var(--red)}
+.about p{margin:0 0 14px}
+.about .sig{font-family:Script;font-size:56px;color:var(--red);line-height:1}
+
+/* contact */
+.cta{background:var(--red);color:var(--cream);margin:90px 0 0;padding:70px 0 50px;text-align:center}
+.cta h2{color:var(--cream);margin-bottom:30px}
+.cta h2 i{color:var(--cream)}
+.cta p{max-width:34em;margin:0 auto 24px}
+.cta .ctas{justify-content:center}
+.contact{display:grid;gap:0;max-width:520px;margin:34px auto 0;text-align:left}
+.contact a,.contact div{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1.5px dashed rgba(243,234,218,.6);text-decoration:none;flex-wrap:wrap}
+.contact b{font-weight:700}
+footer{background:var(--red-d);color:var(--cream);text-align:center;padding:20px 22px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Booked Feed <i>studio</i></a>
+    <nav class="links" aria-label="Sections">
+      <a class="mono" href="#make">What I make</a>
+      <a class="mono" href="#audit">Free audit</a>
+      <a class="mono" href="#work">Work</a>
+      <a class="btn cream" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero tex" id="top">
+  <div class="wrap">
+    <div class="kicker mono"><span>A remote creative studio</span><em>est. 2026</em></div>
+    <div class="grid">
+      <div>
+        <h1 class="big" aria-label="Get booked"><span class="get" aria-hidden="true">get</span><span class="emb" aria-hidden="true">BOOKED</span></h1>
+        <p class="lede">TikToks and Instagram Reels for beauty, wellness, food and travel spots, made to make people <i>book.</i></p>
+        <div class="ctas">
+          <a class="btn cream" href="mailto:sorayaskyes@gmail.com?subject=Free%20mini%20audit&amp;body=Hi%20Soraya%2C%20I'd%20love%20a%20free%20mini%20audit.%0A%0AMy%20business%3A%20%0AMy%20Instagram%20or%20TikTok%3A%20">Get a free mini audit</a>
+          <a class="btn line" href="#work">See the work</a>
+        </div>
+        <ul class="chips mono"><li>Beauty</li><li>Wellness</li><li>Food &amp; cafes</li><li>Travel</li></ul>
+      </div>
+      <div class="rwrap" aria-label="Free mini audit receipt">
+        <div class="tape"></div>
+        <div class="receipt">
+          <div class="head">order #001</div>
+          <div class="row"><span>Profile check</span><span>✓</span></div>
+          <div class="row"><span>Your numbers</span><span>✓</span></div>
+          <div class="row"><span>5 quick wins</span><span>✓</span></div>
+          <div class="row"><span>3 video ideas</span><span>✓</span></div>
+          <div class="dash"></div>
+          <div class="row tot"><span>TOTAL</span><span>$0.00</span></div>
+          <div class="dash"></div>
+          <div class="bc" aria-hidden="true">*BOOKED*</div>
+          <div class="ty">no commitment, just ideas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mwrap" aria-hidden="true"><div class="marquee"><div>
+  <span>TIKTOKS · REELS · FEED DESIGN · CAPTIONS &amp; HOOKS · BEAUTY · WELLNESS · FOOD &amp; CAFES · TRAVEL · &nbsp;</span>
+  <span>TIKTOKS · REELS · FEED DESIGN · CAPTIONS &amp; HOOKS · BEAUTY · WELLNESS · FOOD &amp; CAFES · TRAVEL · &nbsp;</span>
+</div></div></div>
+
+<section class="s" id="make">
+  <div class="wrap">
+    <div class="mast mono rv"><span>01 / What I make</span><em>for small businesses</em></div>
+    <h2 class="rv">Video that gets you <em>booked</em></h2>
+    <p class="lede2 rv">You film a few clips on your phone, or send ones you already have. I turn them into posts people stop for.</p>
+    <div class="cards">
+      <div class="card rv"><div class="n">01</div><h3>TikToks</h3><p>Short videos with a hook in the first two seconds, made to reach people who don't follow you yet.</p></div>
+      <div class="card rv"><div class="n">02</div><h3>Instagram Reels</h3><p>The same videos, cut and captioned for Instagram, so one shoot covers both apps.</p></div>
+      <div class="card rv"><div class="n">03</div><h3>Feed design</h3><p>Covers, carousels and one look for your grid, so your page reads like a set.</p></div>
+      <div class="card rv"><div class="n">04</div><h3>Captions &amp; hooks</h3><p>The words on screen and under the post, written in your voice, plus a simple posting plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="audit tex" id="audit">
+  <div class="wrap">
+    <div class="mast mono rv"><span>02 / The free mini audit</span><em>where every client starts</em></div>
+    <h2 class="rv">Start with a free <em>mini audit</em></h2>
+    <p class="lede2 rv">I look at your Instagram, TikTok and website, then send you a short report made for your business. Here's a sample, made for a made-up Pilates studio.</p>
+    <div class="pages">
+      <figure class="rv"><div class="tape"></div><img src="img/audit_cover.jpg" alt="Sample audit cover: your AUDIT, Pebble and Spring Pilates, with a receipt" loading="lazy"><figcaption class="mono">the cover</figcaption></figure>
+      <figure class="rv"><div class="tape"></div><img src="img/audit_profile.jpg" alt="Sample profile check: a phone showing an Instagram profile with six numbered notes" loading="lazy"><figcaption class="mono">profile check</figcaption></figure>
+      <figure class="rv"><div class="tape"></div><img src="img/audit_wins.jpg" alt="Sample page: five quick wins with checkboxes" loading="lazy"><figcaption class="mono">quick wins</figcaption></figure>
+    </div>
+    <div class="gets rv">
+      <div><b>01</b><span>A profile check: what a new visitor sees first</span></div>
+      <div><b>02</b><span>Your numbers, from your recent posts</span></div>
+      <div><b>03</b><span>Five quick wins you can do this week</span></div>
+      <div><b>04</b><span>Three video ideas made for your business</span></div>
+    </div>
+    <div class="ctas rv">
+      <a class="btn cream" href="mailto:sorayaskyes@gmail.com?subject=Free%20mini%20audit&amp;body=Hi%20Soraya%2C%20I'd%20love%20a%20free%20mini%20audit.%0A%0AMy%20business%3A%20%0AMy%20Instagram%20or%20TikTok%3A%20">Ask for yours</a>
+    </div>
+    <p class="note rv">Sample audit for a made-up studio. Real audits are made from your own page.</p>
+  </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="mast mono rv"><span>03 / The work</span><em>filmed and edited by me</em></div>
+    <h2 class="rv">Press <i>play</i></h2>
+    <p class="lede2 rv">A few of my own videos. Tap one to watch.</p>
+    <div class="reels">
+      <figure class="rv"><video src="../video/showreel.mp4" poster="../img/poster_showreel.jpg" controls playsinline muted preload="none"></video><figcaption><h3>The showreel</h3><p>Clips, photos and design work, cut fast.</p></figcaption></figure>
+      <figure class="rv"><video src="../video/hotel_reel.mp4" poster="../img/poster_hotel.jpg" controls playsinline muted preload="none"></video><figcaption><h3>Hotel &amp; travel</h3><p>Lobbies, rooms, dining and nights on the water.</p></figcaption></figure>
+      <figure class="rv"><video src="../video/dream_reel.mp4" poster="../img/poster_dream.jpg" controls playsinline muted preload="none"></video><figcaption><h3>Faceless vibe reel</h3><p>My travel clips with an on-screen story.</p></figcaption></figure>
+    </div>
+    <div class="feed">
+      <img class="rv" src="../work/rb_1.jpg" alt="Post: post like you're already booked" loading="lazy">
+      <img class="rv" src="../work/muted_4.jpg" alt="Carousel: 5 reasons your page isn't getting you booked" loading="lazy">
+      <img class="rv" src="../work/rb_3.jpg" alt="Post: your feed is your storefront" loading="lazy">
+      <img class="rv" src="../work/p11.jpg" alt="Carousel: 5 details that make your page look expensive" loading="lazy">
+    </div>
+    <p class="caption rv">Posts I designed for Booked Feed Studio's own page. More in my <a href="../">full portfolio</a>.</p>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <div class="mast mono rv"><span>04 / How it works</span><em>simple, remote, on your schedule</em></div>
+    <h2 class="rv">Four <em>easy</em> steps</h2>
+    <div class="steps">
+      <div class="step rv"><span class="mono">Step 01</span><h3>Free mini audit</h3><p>I check your page and send you quick fixes and video ideas. No strings.</p></div>
+      <div class="step rv"><span class="mono">Step 02</span><h3>Plan your look</h3><p>We pick your style and the posts that bring in bookings.</p></div>
+      <div class="step rv"><span class="mono">Step 03</span><h3>You film, I edit</h3><p>Send clips from your phone. I turn them into finished TikToks and Reels.</p></div>
+      <div class="step rv"><span class="mono">Step 04</span><h3>Post &amp; get booked</h3><p>You get ready-to-post videos with captions, or I post them for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="about">
+  <div class="wrap about">
+    <div class="polaroid rv"><img src="../photo/omni_top.jpg" alt="A hotel tower at dusk with palm trees, shot by Soraya" loading="lazy"><span>shot by me</span></div>
+    <div class="rv">
+      <div class="mast mono"><span>05 / Who's behind it</span><em>hi, I'm Soraya</em></div>
+      <p>I grew my own TikTok past 16,000 followers and spent four years running social media for a local business. Booked Feed Studio is where I put all of that to work for small businesses like yours.</p>
+      <p>Everything is remote, so it doesn't matter where you are. You keep doing what you're good at, and I help more people find you.</p>
+      <div class="sig">Soraya</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta tex" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Want one for <i>your</i> business?</h2>
+    <p class="rv">Send me your Instagram or TikTok and I'll make you a free mini audit. No commitment, just ideas.</p>
+    <div class="ctas rv">
+      <a class="btn cream" href="mailto:sorayaskyes@gmail.com?subject=Free%20mini%20audit&amp;body=Hi%20Soraya%2C%20I'd%20love%20a%20free%20mini%20audit.%0A%0AMy%20business%3A%20%0AMy%20Instagram%20or%20TikTok%3A%20">Email me</a>
+    </div>
+    <div class="contact mono rv">
+      <a href="mailto:sorayaskyes@gmail.com"><b>Email</b><span>sorayaskyes@gmail.com</span></a>
+      <a href="https://www.instagram.com/bookedfeedstudios"><b>Instagram</b><span>@bookedfeedstudios</span></a>
+      <a href="https://www.tiktok.com/@bookedfeedstudios"><b>TikTok</b><span>@bookedfeedstudios</span></a>
+      <a href="https://claude.ai/artifact/GhE922jaQu7EpSdCgbrJSG"><b>Packages</b><span>see prices</span></a>
+      <a href="../"><b>Portfolio</b><span>rayaponeg.github.io</span></a>
+    </div>
+  </div>
+</section>
+<footer class="mono">Booked Feed Studio · Soraya Alexander</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1});
+    items.forEach(function(el){io.observe(el);});
+  } else { items.forEach(function(el){el.classList.add('in');}); }
+})();
+</script>
+</body>
+</html>
